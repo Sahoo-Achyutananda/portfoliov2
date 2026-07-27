@@ -1,17 +1,15 @@
-import { useState } from 'react'
 import { SearchBar } from './components/SearchBar'
 import { StatCard } from './components/StatCard'
 import { Dock } from './components/Dock'
 import { ProjectsWindow } from './components/ProjectsWindow'
 import { ExperienceWindow } from './components/ExperienceWindow'
-
-type OpenWindow = 'projects' | 'experience' | null
+import { useWindows } from './hooks/useWindows'
 
 function App() {
-  const [openWindow, setOpenWindow] = useState<OpenWindow>(null)
+  const { windows, openWindow, closeWindow, focusWindow, moveWindow } = useWindows()
 
   return (
-    <div className="flex min-h-screen flex-col gap-6 bg-white p-6">
+    <div className="relative flex min-h-screen flex-col gap-6 bg-white p-6">
       <SearchBar />
 
       <div className="flex flex-1 gap-6">
@@ -20,16 +18,26 @@ function App() {
       </div>
 
       <Dock
-        onOpenProjects={() => setOpenWindow('projects')}
-        onOpenExperience={() => setOpenWindow('experience')}
+        onOpenProjects={() => openWindow('projects')}
+        onOpenExperience={() => openWindow('experience')}
       />
 
-      {openWindow === 'projects' && (
-        <ProjectsWindow onClose={() => setOpenWindow(null)} />
-      )}
-      {openWindow === 'experience' && (
-        <ExperienceWindow onClose={() => setOpenWindow(null)} />
-      )}
+      {windows.map((win) => {
+        const shared = {
+          x: win.x,
+          y: win.y,
+          zIndex: win.zIndex,
+          onClose: () => closeWindow(win.id),
+          onFocus: () => focusWindow(win.id),
+          onMove: (x: number, y: number) => moveWindow(win.id, x, y),
+        }
+
+        return win.type === 'projects' ? (
+          <ProjectsWindow key={win.id} {...shared} />
+        ) : (
+          <ExperienceWindow key={win.id} {...shared} />
+        )
+      })}
     </div>
   )
 }

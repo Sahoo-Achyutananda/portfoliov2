@@ -3,15 +3,28 @@ import { FinderWindow } from './FinderWindow'
 import { projects } from '../data/projects'
 
 interface ProjectsWindowProps {
+  x: number
+  y: number
+  zIndex: number
   onClose: () => void
+  onFocus: () => void
+  onMove: (x: number, y: number) => void
 }
 
-export function ProjectsWindow({ onClose }: ProjectsWindowProps) {
+export function ProjectsWindow({ x, y, zIndex, onClose, onFocus, onMove }: ProjectsWindowProps) {
   const [selectedId, setSelectedId] = useState(projects[0].id)
   const selected = projects.find((p) => p.id === selectedId) ?? projects[0]
 
   return (
-    <FinderWindow title="Projects" onClose={onClose}>
+    <FinderWindow
+      title="Projects"
+      x={x}
+      y={y}
+      zIndex={zIndex}
+      onClose={onClose}
+      onFocus={onFocus}
+      onMove={onMove}
+    >
       <div className="flex h-full">
         <ul className="w-48 shrink-0 space-y-1 border-r border-neutral-200 p-2">
           {projects.map((project) => (

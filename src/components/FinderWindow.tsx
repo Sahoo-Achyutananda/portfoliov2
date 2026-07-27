@@ -1,34 +1,70 @@
-import type { ReactNode } from 'react'
+import { useRef, type PointerEvent, type ReactNode } from 'react'
 
 interface FinderWindowProps {
   title: string
+  x: number
+  y: number
+  zIndex: number
   onClose: () => void
+  onFocus: () => void
+  onMove: (x: number, y: number) => void
   children: ReactNode
 }
 
-export function FinderWindow({ title, onClose, children }: FinderWindowProps) {
+export function FinderWindow({
+  title,
+  x,
+  y,
+  zIndex,
+  onClose,
+  onFocus,
+  onMove,
+  children,
+}: FinderWindowProps) {
+  const dragOrigin = useRef<{ pointerX: number; pointerY: number; x: number; y: number } | null>(
+    null,
+  )
+
+  const handleDragStart = (e: PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button')) return
+    onFocus()
+    dragOrigin.current = { pointerX: e.clientX, pointerY: e.clientY, x, y }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+
+  const handleDragMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!dragOrigin.current) return
+    const { pointerX, pointerY, x: originX, y: originY } = dragOrigin.current
+    onMove(originX + (e.clientX - pointerX), originY + (e.clientY - pointerY))
+  }
+
+  const handleDragEnd = () => {
+    dragOrigin.current = null
+  }
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/20"
-      onClick={onClose}
+      className="absolute flex h-[420px] w-[640px] max-w-[90vw] flex-col overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-2xl"
+      style={{ left: x, top: y, zIndex }}
+      onPointerDownCapture={onFocus}
     >
       <div
-        className="flex h-[420px] w-[640px] max-w-[90vw] flex-col overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
+        className="flex cursor-grab items-center gap-2 border-b border-neutral-200 bg-neutral-100 px-4 py-2.5 active:cursor-grabbing"
+        onPointerDown={handleDragStart}
+        onPointerMove={handleDragMove}
+        onPointerUp={handleDragEnd}
       >
-        <div className="flex items-center gap-2 border-b border-neutral-200 bg-neutral-100 px-4 py-2.5">
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="h-3 w-3 rounded-full bg-neutral-400 hover:bg-neutral-500"
-          />
-          <span className="h-3 w-3 rounded-full bg-neutral-300" />
-          <span className="h-3 w-3 rounded-full bg-neutral-300" />
-          <span className="ml-2 text-sm font-medium text-neutral-600">{title}</span>
-        </div>
-        <div className="flex-1 overflow-auto">{children}</div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="h-3 w-3 rounded-full bg-neutral-400 hover:bg-neutral-500"
+        />
+        <span className="h-3 w-3 rounded-full bg-neutral-300" />
+        <span className="h-3 w-3 rounded-full bg-neutral-300" />
+        <span className="ml-2 text-sm font-medium text-neutral-600">{title}</span>
       </div>
+      <div className="flex-1 overflow-auto">{children}</div>
     </div>
   )
 }
