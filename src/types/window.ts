@@ -6,4 +6,16 @@ export interface WindowInstance {
   x: number
   y: number
   zIndex: number
+  maximized: boolean
+}
+
+export interface WindowChromeProps {
+  x: number
+  y: number
+  zIndex: number
+  maximized: boolean
+  onClose: () => void
+  onFocus: () => void
+  onMove: (x: number, y: number) => void
+  onToggleMaximize: () => void
 }

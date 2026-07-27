@@ -1,17 +1,18 @@
 import { useState } from 'react'
 import { FinderWindow } from './FinderWindow'
 import { awards } from '../data/awards'
+import type { WindowChromeProps } from '../types/window'
 
-interface AwardsWindowProps {
-  x: number
-  y: number
-  zIndex: number
-  onClose: () => void
-  onFocus: () => void
-  onMove: (x: number, y: number) => void
-}
-
-export function AwardsWindow({ x, y, zIndex, onClose, onFocus, onMove }: AwardsWindowProps) {
+export function AwardsWindow({
+  x,
+  y,
+  zIndex,
+  maximized,
+  onClose,
+  onFocus,
+  onMove,
+  onToggleMaximize,
+}: WindowChromeProps) {
   const [index, setIndex] = useState(0)
   const current = awards[index]
 
@@ -24,9 +25,11 @@ export function AwardsWindow({ x, y, zIndex, onClose, onFocus, onMove }: AwardsW
       x={x}
       y={y}
       zIndex={zIndex}
+      maximized={maximized}
       onClose={onClose}
       onFocus={onFocus}
       onMove={onMove}
+      onToggleMaximize={onToggleMaximize}
     >
       <div className="flex h-full flex-col items-center justify-center gap-4 p-5">
         <div className="flex w-full flex-1 items-center justify-center gap-3">

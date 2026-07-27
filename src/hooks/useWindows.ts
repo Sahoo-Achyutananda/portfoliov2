@@ -24,6 +24,7 @@ export function useWindows() {
           x: 160 + offset,
           y: 100 + offset,
           zIndex: zCounter.current,
+          maximized: false,
         },
       ]
     })
@@ -31,6 +32,14 @@ export function useWindows() {
 
   const closeWindow = useCallback((id: string) => {
     setWindows((prev) => prev.filter((w) => w.id !== id))
+  }, [])
+
+  const toggleMaximize = useCallback((id: string) => {
+    zCounter.current += 1
+    const z = zCounter.current
+    setWindows((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, maximized: !w.maximized, zIndex: z } : w)),
+    )
   }, [])
 
   const focusWindow = useCallback((id: string) => {
@@ -43,5 +52,5 @@ export function useWindows() {
     setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, x, y } : w)))
   }, [])
 
-  return { windows, openWindow, closeWindow, focusWindow, moveWindow }
+  return { windows, openWindow, closeWindow, focusWindow, moveWindow, toggleMaximize }
 }

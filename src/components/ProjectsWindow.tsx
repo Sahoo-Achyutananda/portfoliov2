@@ -1,17 +1,18 @@
 import { useState } from 'react'
 import { FinderWindow } from './FinderWindow'
 import { projects } from '../data/projects'
+import type { WindowChromeProps } from '../types/window'
 
-interface ProjectsWindowProps {
-  x: number
-  y: number
-  zIndex: number
-  onClose: () => void
-  onFocus: () => void
-  onMove: (x: number, y: number) => void
-}
-
-export function ProjectsWindow({ x, y, zIndex, onClose, onFocus, onMove }: ProjectsWindowProps) {
+export function ProjectsWindow({
+  x,
+  y,
+  zIndex,
+  maximized,
+  onClose,
+  onFocus,
+  onMove,
+  onToggleMaximize,
+}: WindowChromeProps) {
   const [selectedId, setSelectedId] = useState(projects[0].id)
   const selected = projects.find((p) => p.id === selectedId) ?? projects[0]
 
@@ -21,9 +22,11 @@ export function ProjectsWindow({ x, y, zIndex, onClose, onFocus, onMove }: Proje
       x={x}
       y={y}
       zIndex={zIndex}
+      maximized={maximized}
       onClose={onClose}
       onFocus={onFocus}
       onMove={onMove}
+      onToggleMaximize={onToggleMaximize}
     >
       <div className="flex h-full">
         <ul className="w-48 shrink-0 space-y-1 border-r border-neutral-200 p-2">

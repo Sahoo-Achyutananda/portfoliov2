@@ -7,7 +7,8 @@ import { AwardsWindow } from './components/AwardsWindow'
 import { useWindows } from './hooks/useWindows'
 
 function App() {
-  const { windows, openWindow, closeWindow, focusWindow, moveWindow } = useWindows()
+  const { windows, openWindow, closeWindow, focusWindow, moveWindow, toggleMaximize } =
+    useWindows()
 
   return (
     <div className="relative flex min-h-screen flex-col gap-6 bg-white p-6">
@@ -29,9 +30,11 @@ function App() {
           x: win.x,
           y: win.y,
           zIndex: win.zIndex,
+          maximized: win.maximized,
           onClose: () => closeWindow(win.id),
           onFocus: () => focusWindow(win.id),
           onMove: (x: number, y: number) => moveWindow(win.id, x, y),
+          onToggleMaximize: () => toggleMaximize(win.id),
         }
 
         if (win.type === 'projects') return <ProjectsWindow key={win.id} {...shared} />
