@@ -1,4 +1,4 @@
-export type AppWindowType = 'projects' | 'experience'
+export type AppWindowType = 'projects' | 'experience' | 'awards'
 
 export interface WindowInstance {
   id: string

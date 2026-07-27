@@ -1,0 +1,66 @@
+import { useState } from 'react'
+import { FinderWindow } from './FinderWindow'
+import { awards } from '../data/awards'
+
+interface AwardsWindowProps {
+  x: number
+  y: number
+  zIndex: number
+  onClose: () => void
+  onFocus: () => void
+  onMove: (x: number, y: number) => void
+}
+
+export function AwardsWindow({ x, y, zIndex, onClose, onFocus, onMove }: AwardsWindowProps) {
+  const [index, setIndex] = useState(0)
+  const current = awards[index]
+
+  const goPrev = () => setIndex((i) => (i - 1 + awards.length) % awards.length)
+  const goNext = () => setIndex((i) => (i + 1) % awards.length)
+
+  return (
+    <FinderWindow
+      title="Awards"
+      x={x}
+      y={y}
+      zIndex={zIndex}
+      onClose={onClose}
+      onFocus={onFocus}
+      onMove={onMove}
+    >
+      <div className="flex h-full flex-col items-center justify-center gap-4 p-5">
+        <div className="flex w-full flex-1 items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous award"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 hover:bg-neutral-300"
+          >
+            &#8592;
+          </button>
+
+          <div className="flex h-full flex-1 items-center justify-center rounded-xl bg-neutral-400 text-sm text-neutral-800">
+            {current.title} image placeholder
+          </div>
+
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next award"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 hover:bg-neutral-300"
+          >
+            &#8594;
+          </button>
+        </div>
+
+        <div className="text-center">
+          <h3 className="text-sm font-semibold text-neutral-800">{current.title}</h3>
+          <p className="mt-1 text-sm text-neutral-600">{current.description}</p>
+          <p className="mt-2 text-xs text-neutral-400">
+            {index + 1} / {awards.length}
+          </p>
+        </div>
+      </div>
+    </FinderWindow>
+  )
+}

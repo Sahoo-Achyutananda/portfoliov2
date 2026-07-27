@@ -3,6 +3,7 @@ import { StatCard } from './components/StatCard'
 import { Dock } from './components/Dock'
 import { ProjectsWindow } from './components/ProjectsWindow'
 import { ExperienceWindow } from './components/ExperienceWindow'
+import { AwardsWindow } from './components/AwardsWindow'
 import { useWindows } from './hooks/useWindows'
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
       <Dock
         onOpenProjects={() => openWindow('projects')}
         onOpenExperience={() => openWindow('experience')}
+        onOpenAwards={() => openWindow('awards')}
       />
 
       {windows.map((win) => {
@@ -32,11 +34,9 @@ function App() {
           onMove: (x: number, y: number) => moveWindow(win.id, x, y),
         }
 
-        return win.type === 'projects' ? (
-          <ProjectsWindow key={win.id} {...shared} />
-        ) : (
-          <ExperienceWindow key={win.id} {...shared} />
-        )
+        if (win.type === 'projects') return <ProjectsWindow key={win.id} {...shared} />
+        if (win.type === 'awards') return <AwardsWindow key={win.id} {...shared} />
+        return <ExperienceWindow key={win.id} {...shared} />
       })}
     </div>
   )

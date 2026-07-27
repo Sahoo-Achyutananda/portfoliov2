@@ -21,14 +21,16 @@ function DockButton({ label, onClick, disabled }: DockButtonProps) {
 interface DockProps {
   onOpenProjects: () => void
   onOpenExperience: () => void
+  onOpenAwards: () => void
 }
 
-export function Dock({ onOpenProjects, onOpenExperience }: DockProps) {
+export function Dock({ onOpenProjects, onOpenExperience, onOpenAwards }: DockProps) {
   return (
     <div className="flex w-full items-center justify-between gap-4 rounded-2xl bg-neutral-400 px-4 py-3">
       <div className="flex items-center gap-3">
         <DockButton label="Projects" onClick={onOpenProjects} />
         <DockButton label="experience.txt" onClick={onOpenExperience} />
+        <DockButton label="Awards" onClick={onOpenAwards} />
       </div>
       <div className="flex items-center gap-3">
         <DockButton label="Snake Game" disabled />
