@@ -1,0 +1,44 @@
+import { useCallback, useEffect, useState } from 'react'
+import type { ChatMessage } from '../types/chat'
+import { sendChatMessage } from '../lib/api'
+
+const STORAGE_KEY = 'portfolio-chat-messages'
+
+function loadMessages(): ChatMessage[] {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY)
+    return raw ? (JSON.parse(raw) as ChatMessage[]) : []
+  } catch {
+    return []
+  }
+}
+
+export function useChatSession() {
+  const [messages, setMessages] = useState<ChatMessage[]>(loadMessages)
+  const [isSending, setIsSending] = useState(false)
+
+  useEffect(() => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
+  }, [messages])
+
+  const sendMessage = useCallback(async (text: string) => {
+    const trimmed = text.trim()
+    if (!trimmed) return
+
+    setMessages((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), role: 'user', content: trimmed },
+    ])
+    setIsSending(true)
+
+    const reply = await sendChatMessage(trimmed)
+
+    setMessages((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), role: 'assistant', content: reply },
+    ])
+    setIsSending(false)
+  }, [])
+
+  return { messages, sendMessage, isSending }
+}
