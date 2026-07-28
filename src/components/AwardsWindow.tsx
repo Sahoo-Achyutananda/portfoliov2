@@ -37,12 +37,12 @@ export function AwardsWindow({
             type="button"
             onClick={goPrev}
             aria-label="Previous award"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 hover:bg-neutral-300"
+            className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black bg-neutral-200 text-neutral-700 hover:bg-neutral-300"
           >
             &#8592;
           </button>
 
-          <div className="flex h-full flex-1 items-center justify-center rounded-xl bg-neutral-400 text-sm text-neutral-800">
+          <div className="flex h-full flex-1 items-center justify-center border-2 border-black bg-neutral-400 text-sm text-neutral-800">
             {current.title} image placeholder
           </div>
 
@@ -50,14 +50,14 @@ export function AwardsWindow({
             type="button"
             onClick={goNext}
             aria-label="Next award"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 hover:bg-neutral-300"
+            className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black bg-neutral-200 text-neutral-700 hover:bg-neutral-300"
           >
             &#8594;
           </button>
         </div>
 
         <div className="text-center">
-          <h3 className="text-sm font-semibold text-neutral-800">{current.title}</h3>
+          <h3 className="font-display text-[10px] text-neutral-800">{current.title}</h3>
           <p className="mt-1 text-sm text-neutral-600">{current.description}</p>
           <p className="mt-2 text-xs text-neutral-400">
             {index + 1} / {awards.length}

@@ -29,16 +29,16 @@ export function ChatModal({ messages, isSending, onSend, onClose }: ChatModalPro
       onClick={onClose}
     >
       <div
-        className="flex h-[60vh] w-[60vw] min-h-[420px] min-w-[360px] max-w-[90vw] flex-col overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-2xl"
+        className="flex h-[60vh] w-[60vw] min-h-[420px] min-w-[360px] max-w-[90vw] flex-col overflow-hidden border-2 border-black bg-white shadow-[6px_6px_0_0_#000]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-neutral-200 bg-neutral-100 px-4 py-2.5">
-          <span className="text-sm font-medium text-neutral-600">Ask me anything</span>
+        <div className="flex items-center justify-between border-b-2 border-black bg-neutral-100 px-4 py-2.5">
+          <span className="font-display text-[10px] text-neutral-700">Ask me anything</span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="h-3 w-3 rounded-full bg-neutral-400 hover:bg-neutral-500"
+            className="h-3 w-3 border border-black bg-neutral-400 hover:bg-neutral-500"
           />
         </div>
 
@@ -75,19 +75,19 @@ export function ChatModal({ messages, isSending, onSend, onClose }: ChatModalPro
 
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-2 border-t border-neutral-200 p-3"
+          className="flex items-center gap-2 border-t-2 border-black p-3"
         >
           <input
             type="text"
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder="Type a message..."
-            className="flex-1 rounded-full bg-neutral-100 px-4 py-2 text-sm text-neutral-800 outline-none placeholder:text-neutral-400"
+            className="flex-1 border-2 border-black bg-neutral-100 px-4 py-2 text-sm text-neutral-800 outline-none placeholder:text-neutral-400"
           />
           <button
             type="submit"
             disabled={isSending}
-            className="shrink-0 rounded-full bg-neutral-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-40 enabled:hover:bg-neutral-700"
+            className="shrink-0 border-2 border-black bg-neutral-900 px-4 py-2 font-display text-[9px] text-white disabled:opacity-40 enabled:hover:bg-neutral-700"
           >
             Send
           </button>

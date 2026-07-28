@@ -12,9 +12,9 @@ export function Clock() {
   const date = now.toLocaleDateString([], { month: '2-digit', day: '2-digit', year: 'numeric' })
 
   return (
-    <div className="flex flex-col items-end self-center px-1 leading-tight text-neutral-700">
-      <span className="text-[11px] font-medium tabular-nums">{time}</span>
-      <span className="text-[10px] tabular-nums text-neutral-500">{date}</span>
+    <div className="flex flex-col items-end justify-between self-stretch px-1 py-0.5 text-neutral-700">
+      <span className="text-xl leading-none font-medium tabular-nums">{time}</span>
+      <span className="text-xs leading-none tabular-nums text-neutral-500">{date}</span>
     </div>
   )
 }

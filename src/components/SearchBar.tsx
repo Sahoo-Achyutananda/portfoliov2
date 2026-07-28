@@ -28,7 +28,7 @@ export function SearchBar({ onAsk }: SearchBarProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex h-14 w-full items-center gap-3 rounded-full bg-neutral-400 px-6"
+      className="flex h-14 w-full items-center gap-3 border-2 border-black bg-neutral-400 px-6"
     >
       <input
         type="text"
@@ -41,7 +41,7 @@ export function SearchBar({ onAsk }: SearchBarProps) {
       />
       <button
         type="submit"
-        className="shrink-0 rounded-full bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-neutral-700"
+        className="shrink-0 border-2 border-black bg-neutral-900 px-4 py-1.5 font-display text-[10px] text-white hover:bg-neutral-700"
       >
         Ask
       </button>
