@@ -1,38 +1,57 @@
-import { useState } from 'react'
-import { SearchBar } from './components/SearchBar'
-import { StatCard } from './components/StatCard'
+import { useEffect } from 'react'
 import { Dock } from './components/Dock'
+import { DesktopIcons } from './components/DesktopIcons'
+import { AboutWindow } from './components/AboutWindow'
+import { ChatWindow } from './components/ChatWindow'
 import { ProjectsWindow } from './components/ProjectsWindow'
 import { ExperienceWindow } from './components/ExperienceWindow'
-import { AwardsWindow } from './components/AwardsWindow'
-import { ChatModal } from './components/ChatModal'
+import { GalleryWindow } from './components/GalleryWindow'
+import { LeetCodeWidget } from './components/LeetCodeWidget'
+import { GitHubWidget } from './components/GitHubWidget'
 import { useWindows } from './hooks/useWindows'
 import { useChatSession } from './hooks/useChatSession'
+import { awards } from './data/awards'
+import { certificates } from './data/certificates'
+import { paintings } from './data/paintings'
+
+const ABOUT_WINDOW_SIZE = { width: 640, height: 420 }
+const CHAT_WINDOW_WIDTH_RATIO = 0.35
+
+function getCenteredPosition() {
+  return {
+    x: Math.max(0, (window.innerWidth - ABOUT_WINDOW_SIZE.width) / 2),
+    y: Math.max(0, (window.innerHeight - ABOUT_WINDOW_SIZE.height) / 2),
+  }
+}
+
+function getRightSpacePosition() {
+  return {
+    x: Math.max(0, window.innerWidth * (1 - CHAT_WINDOW_WIDTH_RATIO)),
+    y: 0,
+  }
+}
 
 function App() {
   const { windows, openWindow, closeWindow, focusWindow, moveWindow, toggleMaximize } =
     useWindows()
   const { messages, sendMessage, isSending } = useChatSession()
-  const [isChatOpen, setIsChatOpen] = useState(false)
 
-  const handleAsk = (query: string) => {
-    setIsChatOpen(true)
-    void sendMessage(query)
-  }
+  useEffect(() => {
+    openWindow('about', getCenteredPosition())
+    openWindow('chat', getRightSpacePosition())
+  }, [openWindow])
 
   return (
     <div className="relative flex min-h-screen flex-col gap-6 bg-white p-6 pb-24">
-      <SearchBar onAsk={handleAsk} />
+      <div className="flex-1" />
 
-      <div className="flex flex-1 gap-6">
-        <StatCard label="Leetcode Stats" />
-        <StatCard label="Github Stats" />
-      </div>
+      <LeetCodeWidget />
+      <GitHubWidget />
+      <DesktopIcons onOpen={openWindow} />
 
       <Dock
-        onOpenProjects={() => openWindow('projects')}
-        onOpenExperience={() => openWindow('experience')}
-        onOpenAwards={() => openWindow('awards')}
+        onOpenAbout={() => openWindow('about', getCenteredPosition())}
+        onOpenChat={() => openWindow('chat', getRightSpacePosition())}
       />
 
       {windows.map((win) => {
@@ -47,19 +66,25 @@ function App() {
           onToggleMaximize: () => toggleMaximize(win.id),
         }
 
+        if (win.type === 'about') return <AboutWindow key={win.id} {...shared} />
+        if (win.type === 'chat')
+          return (
+            <ChatWindow
+              key={win.id}
+              messages={messages}
+              isSending={isSending}
+              onSend={sendMessage}
+              {...shared}
+            />
+          )
         if (win.type === 'projects') return <ProjectsWindow key={win.id} {...shared} />
-        if (win.type === 'awards') return <AwardsWindow key={win.id} {...shared} />
-        return <ExperienceWindow key={win.id} {...shared} />
+        if (win.type === 'experience') return <ExperienceWindow key={win.id} {...shared} />
+        if (win.type === 'certificates')
+          return <GalleryWindow key={win.id} title="Certificates" items={certificates} {...shared} />
+        if (win.type === 'paintings')
+          return <GalleryWindow key={win.id} title="Paintings" items={paintings} {...shared} />
+        return <GalleryWindow key={win.id} title="Awards" items={awards} {...shared} />
       })}
-
-      {isChatOpen && (
-        <ChatModal
-          messages={messages}
-          isSending={isSending}
-          onSend={sendMessage}
-          onClose={() => setIsChatOpen(false)}
-        />
-      )}
     </div>
   )
 }

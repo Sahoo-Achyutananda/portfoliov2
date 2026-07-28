@@ -1,3 +1,6 @@
+import type { LeetCodeStats } from '../types/leetcode'
+import type { GitHubStats } from '../types/github'
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
 export async function sendChatMessage(message: string): Promise<string> {
@@ -12,5 +15,33 @@ export async function sendChatMessage(message: string): Promise<string> {
     return data.reply
   } catch {
     return `(backend unreachable) placeholder response to: "${message}"`
+  }
+}
+
+export async function fetchLeetCodeStats(
+  username = 'achyutananda_sahoo',
+): Promise<LeetCodeStats | null> {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/leetcode/stats?username=${encodeURIComponent(username)}`,
+    )
+    if (!res.ok) throw new Error(`Request failed: ${res.status}`)
+    return (await res.json()) as LeetCodeStats
+  } catch {
+    return null
+  }
+}
+
+export async function fetchGitHubStats(
+  username = 'Sahoo-Achyutananda',
+): Promise<GitHubStats | null> {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/github/stats?username=${encodeURIComponent(username)}`,
+    )
+    if (!res.ok) throw new Error(`Request failed: ${res.status}`)
+    return (await res.json()) as GitHubStats
+  } catch {
+    return null
   }
 }

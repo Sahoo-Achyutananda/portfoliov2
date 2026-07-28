@@ -1,6 +1,6 @@
-import { Award, FileText, Folder, Gamepad2, Terminal as TerminalIcon } from 'lucide-react'
+import { Gamepad2, MessageCircle, Terminal as TerminalIcon, User } from 'lucide-react'
 import type { ComponentType } from 'react'
-import { Clock } from './Clock'
+import { socialLinks } from '../data/socialLinks'
 
 interface DockIconProps {
   label: string
@@ -19,8 +19,8 @@ function DockIcon({ label, icon: Icon, onClick, disabled }: DockIconProps) {
       className="group flex flex-col items-center gap-1 disabled:cursor-not-allowed"
     >
       <span
-        className={`flex h-9 w-9 items-center justify-center border-2 border-black bg-neutral-900 text-white transition-transform duration-150 ease-out ${
-          disabled ? 'opacity-40' : 'group-hover:-translate-y-1.5 group-hover:scale-125'
+        className={`flex h-9 w-9 items-center justify-center border-2 border-black bg-neutral-900 text-white ${
+          disabled ? 'opacity-40' : 'group-hover:bg-neutral-700'
         }`}
       >
         <Icon size={18} />
@@ -34,27 +34,43 @@ function DockIcon({ label, icon: Icon, onClick, disabled }: DockIconProps) {
   )
 }
 
-interface DockProps {
-  onOpenProjects: () => void
-  onOpenExperience: () => void
-  onOpenAwards: () => void
+function SocialIcon({ label, href, icon: Icon }: { label: string; href: string; icon: ComponentType<{ size?: number }> }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      title={label}
+      aria-label={label}
+      className="flex h-9 w-9 items-center justify-center border-2 border-black bg-neutral-900 text-white hover:bg-neutral-700"
+    >
+      <Icon size={16} />
+    </a>
+  )
 }
 
-export function Dock({ onOpenProjects, onOpenExperience, onOpenAwards }: DockProps) {
+interface DockProps {
+  onOpenAbout: () => void
+  onOpenChat: () => void
+}
+
+export function Dock({ onOpenAbout, onOpenChat }: DockProps) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 grid w-full grid-cols-[1fr_auto_1fr] items-end gap-4 border-t-4 border-black bg-neutral-100 px-6 py-2.5">
-      <div />
+      <div className="flex items-end gap-3">
+        <DockIcon label="About Me" icon={User} onClick={onOpenAbout} />
+        <DockIcon label="Chat" icon={MessageCircle} onClick={onOpenChat} />
+      </div>
 
       <div className="flex items-end gap-3">
-        <DockIcon label="Projects" icon={Folder} onClick={onOpenProjects} />
-        <DockIcon label="experience.txt" icon={FileText} onClick={onOpenExperience} />
-        <DockIcon label="Awards" icon={Award} onClick={onOpenAwards} />
+        {socialLinks.map((link) => (
+          <SocialIcon key={link.label} label={link.label} href={link.href} icon={link.icon} />
+        ))}
       </div>
 
       <div className="flex items-end justify-end gap-3">
         <DockIcon label="Snake Game" icon={Gamepad2} disabled />
         <DockIcon label="Terminal" icon={TerminalIcon} disabled />
-        <Clock />
       </div>
     </div>
   )

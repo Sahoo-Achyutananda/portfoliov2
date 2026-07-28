@@ -1,16 +1,40 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { FinderWindow } from './FinderWindow'
+import { useTypewriter } from '../hooks/useTypewriter'
 import type { ChatMessage } from '../types/chat'
+import type { WindowChromeProps } from '../types/window'
 
-interface ChatModalProps {
+interface ChatWindowProps extends WindowChromeProps {
   messages: ChatMessage[]
   isSending: boolean
   onSend: (text: string) => void
-  onClose: () => void
 }
 
-export function ChatModal({ messages, isSending, onSend, onClose }: ChatModalProps) {
+const EXAMPLE_PROMPTS = [
+  'What projects have you built?',
+  "What's your tech stack?",
+  'Tell me about your work experience.',
+  'What awards have you won?',
+  'Show me your GitHub stats.',
+]
+
+export function ChatWindow({
+  messages,
+  isSending,
+  onSend,
+  x,
+  y,
+  zIndex,
+  maximized,
+  onClose,
+  onFocus,
+  onMove,
+  onToggleMaximize,
+}: ChatWindowProps) {
   const [value, setValue] = useState('')
+  const [isFocused, setIsFocused] = useState(false)
   const listRef = useRef<HTMLDivElement>(null)
+  const typedPlaceholder = useTypewriter(EXAMPLE_PROMPTS)
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight })
@@ -24,24 +48,20 @@ export function ChatModal({ messages, isSending, onSend, onClose }: ChatModalPro
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/30"
-      onClick={onClose}
+    <FinderWindow
+      title="Ask Me Anything"
+      x={x}
+      y={y}
+      zIndex={zIndex}
+      maximized={maximized}
+      width="35vw"
+      height="calc(100vh - 96px)"
+      onClose={onClose}
+      onFocus={onFocus}
+      onMove={onMove}
+      onToggleMaximize={onToggleMaximize}
     >
-      <div
-        className="flex h-[60vh] w-[60vw] min-h-[420px] min-w-[360px] max-w-[90vw] flex-col overflow-hidden border-2 border-black bg-white shadow-[6px_6px_0_0_#000]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between border-b-2 border-black bg-neutral-100 px-4 py-2.5">
-          <span className="font-display text-[10px] text-neutral-700">Ask me anything</span>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="h-3 w-3 border border-black bg-neutral-400 hover:bg-neutral-500"
-          />
-        </div>
-
+      <div className="flex h-full flex-col">
         <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto p-4">
           {messages.length === 0 && (
             <p className="mt-6 text-center text-sm text-neutral-400">
@@ -54,10 +74,8 @@ export function ChatModal({ messages, isSending, onSend, onClose }: ChatModalPro
               className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
-                className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${
-                  m.role === 'user'
-                    ? 'bg-neutral-900 text-white'
-                    : 'bg-neutral-100 text-neutral-800'
+                className={`max-w-[80%] border-2 border-black px-3 py-2 text-sm ${
+                  m.role === 'user' ? 'bg-neutral-900 text-white' : 'bg-neutral-100 text-neutral-800'
                 }`}
               >
                 {m.content}
@@ -66,7 +84,7 @@ export function ChatModal({ messages, isSending, onSend, onClose }: ChatModalPro
           ))}
           {isSending && (
             <div className="flex justify-start">
-              <div className="max-w-[80%] rounded-2xl bg-neutral-100 px-3 py-2 text-sm text-neutral-400">
+              <div className="max-w-[80%] border-2 border-black bg-neutral-100 px-3 py-2 text-sm text-neutral-400">
                 Thinking...
               </div>
             </div>
@@ -81,7 +99,9 @@ export function ChatModal({ messages, isSending, onSend, onClose }: ChatModalPro
             type="text"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder="Type a message..."
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            placeholder={isFocused ? 'Type a message...' : `${typedPlaceholder}|`}
             className="flex-1 border-2 border-black bg-neutral-100 px-4 py-2 text-sm text-neutral-800 outline-none placeholder:text-neutral-400"
           />
           <button
@@ -93,6 +113,6 @@ export function ChatModal({ messages, isSending, onSend, onClose }: ChatModalPro
           </button>
         </form>
       </div>
-    </div>
+    </FinderWindow>
   )
 }

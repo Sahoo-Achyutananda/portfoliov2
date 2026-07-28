@@ -6,6 +6,8 @@ interface FinderWindowProps {
   y: number
   zIndex: number
   maximized: boolean
+  width?: string
+  height?: string
   onClose: () => void
   onFocus: () => void
   onMove: (x: number, y: number) => void
@@ -19,6 +21,8 @@ export function FinderWindow({
   y,
   zIndex,
   maximized,
+  width,
+  height,
   onClose,
   onFocus,
   onMove,
@@ -52,9 +56,13 @@ export function FinderWindow({
       className={
         maximized
           ? 'fixed inset-4 z-0 flex flex-col overflow-hidden border-2 border-black bg-white'
-          : 'absolute flex h-[420px] w-[640px] max-w-[90vw] flex-col overflow-hidden border-2 border-black bg-white shadow-[6px_6px_0_0_#000]'
+          : 'absolute flex max-w-[90vw] flex-col overflow-hidden border-2 border-black bg-white shadow-[6px_6px_0_0_#000]'
       }
-      style={maximized ? { zIndex } : { left: x, top: y, zIndex }}
+      style={
+        maximized
+          ? { zIndex }
+          : { left: x, top: y, zIndex, width: width ?? '640px', height: height ?? '420px' }
+      }
       onPointerDownCapture={onFocus}
     >
       <div

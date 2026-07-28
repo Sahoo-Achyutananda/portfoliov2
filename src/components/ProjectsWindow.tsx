@@ -13,8 +13,8 @@ export function ProjectsWindow({
   onMove,
   onToggleMaximize,
 }: WindowChromeProps) {
-  const [selectedId, setSelectedId] = useState(projects[0].id)
-  const selected = projects.find((p) => p.id === selectedId) ?? projects[0]
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const selected = projects[selectedIndex]
 
   return (
     <FinderWindow
@@ -29,36 +29,69 @@ export function ProjectsWindow({
       onToggleMaximize={onToggleMaximize}
     >
       <div className="flex h-full">
-        <ul className="w-48 shrink-0 space-y-1 border-r border-neutral-200 p-2">
-          {projects.map((project) => (
-            <li key={project.id}>
+        <ul className="w-52 shrink-0 space-y-1 overflow-y-auto border-r-2 border-black p-2">
+          {projects.map((project, index) => (
+            <li key={project.title}>
               <button
                 type="button"
-                onClick={() => setSelectedId(project.id)}
-                className={`w-full truncate rounded-md px-2 py-1.5 text-left text-sm ${
-                  project.id === selectedId
-                    ? 'bg-neutral-800 text-white'
+                onClick={() => setSelectedIndex(index)}
+                className={`w-full truncate px-2 py-1.5 text-left text-sm ${
+                  index === selectedIndex
+                    ? 'bg-neutral-900 text-white'
                     : 'text-neutral-700 hover:bg-neutral-100'
                 }`}
               >
-                {project.fileName}
+                {project.title}
               </button>
             </li>
           ))}
         </ul>
-        <div className="flex-1 p-5">
-          <h3 className="mb-3 text-sm font-semibold text-neutral-800">
-            {selected.fileName}
-          </h3>
-          <p className="mb-4 text-sm text-neutral-600">{selected.description}</p>
-          <a
-            href={selected.link}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm font-medium text-neutral-900 underline underline-offset-2"
-          >
-            View link
-          </a>
+
+        <div className="flex-1 overflow-y-auto p-5">
+          <h3 className="font-display text-[10px] text-neutral-900">{selected.title}</h3>
+
+          <p className="mt-2 text-sm text-neutral-500">
+            {selected.tech}
+            {selected.association ? ` · ${selected.association}` : ''}
+          </p>
+
+          <p className="mt-4 text-sm leading-relaxed text-neutral-700">{selected.description}</p>
+
+          {selected.special && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {selected.special.map((tag) => (
+                <span
+                  key={tag}
+                  className="border-2 border-black px-2 py-1 text-xs text-neutral-700"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-4 flex gap-4">
+            {selected.github && (
+              <a
+                href={selected.github}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm font-medium text-neutral-900 underline underline-offset-2"
+              >
+                GitHub
+              </a>
+            )}
+            {selected.demo && (
+              <a
+                href={selected.demo}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm font-medium text-neutral-900 underline underline-offset-2"
+              >
+                Live Demo
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </FinderWindow>

@@ -7,7 +7,7 @@ export function useWindows() {
   const [windows, setWindows] = useState<WindowInstance[]>([])
   const zCounter = useRef(1)
 
-  const openWindow = useCallback((type: AppWindowType) => {
+  const openWindow = useCallback((type: AppWindowType, position?: { x: number; y: number }) => {
     setWindows((prev) => {
       const existing = prev.find((w) => w.type === type)
       if (existing) {
@@ -21,8 +21,8 @@ export function useWindows() {
         {
           id: `${type}-${nextId++}`,
           type,
-          x: 160 + offset,
-          y: 100 + offset,
+          x: position?.x ?? 160 + offset,
+          y: position?.y ?? 100 + offset,
           zIndex: zCounter.current,
           maximized: false,
         },
