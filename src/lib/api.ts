@@ -1,9 +1,15 @@
 import type { LeetCodeStats } from '../types/leetcode'
 import type { GitHubStats } from '../types/github'
+import type { ChatCard } from '../types/chat'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000'
 
-export async function sendChatMessage(message: string): Promise<string> {
+export interface ChatReply {
+  reply: string
+  cards?: ChatCard[]
+}
+
+export async function sendChatMessage(message: string): Promise<ChatReply> {
   try {
     const res = await fetch(`${API_BASE_URL}/chat`, {
       method: 'POST',
@@ -11,10 +17,10 @@ export async function sendChatMessage(message: string): Promise<string> {
       body: JSON.stringify({ message }),
     })
     if (!res.ok) throw new Error(`Request failed: ${res.status}`)
-    const data = (await res.json()) as { reply: string }
-    return data.reply
+    const data = (await res.json()) as { reply: string; cards?: ChatCard[] | null }
+    return { reply: data.reply, cards: data.cards ?? undefined }
   } catch {
-    return `(backend unreachable) placeholder response to: "${message}"`
+    return { reply: `(backend unreachable) placeholder response to: "${message}"` }
   }
 }
 

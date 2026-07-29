@@ -12,6 +12,42 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'mygit - Git Implementation from Scratch with RAG',
+    major: true,
+    association: false,
+    description:
+      "Implementing Git's core object model (blob/tree/commit) with SHA-1 content-addressed storage and zlib compression, including a staging area, refs, and 7 core commands. Building push/pull/clone over a custom JSON/HTTP protocol with compare-and-swap for non-fast-forward rejection. Planning a RAG pipeline to embed code blobs on push and answer natural-language codebase questions via pgvector similarity search and GPT-4o synthesis.",
+    tech: 'TypeScript, Node.js, PostgreSQL, pgvector, OpenAI API',
+    special: ['Ongoing', 'RAG Pipeline'],
+    github: 'https://github.com/Sahoo-Achyutananda/mygit',
+    demo: false,
+    thumbnail: false,
+  },
+  {
+    title: 'Personalised Indian Recipe Recommender',
+    major: true,
+    association: false,
+    description:
+      'A content-based recommender over 6,865 Indian recipes using sentence-transformer embeddings (all-MiniLM-L6-v2) and FAISS-accelerated cosine similarity search. A hybrid semantic + keyword scoring formula fixes ingredient-dilution issues; FAISS reduced query latency from 18ms to under 1ms. Shipped as a multi-page Streamlit app with live parameter tuning, favourites, and explainable recommendations.',
+    tech: 'Python, Sentence-Transformers, FAISS, Streamlit',
+    special: ['6,865 Recipes', 'Explainable Recs'],
+    github: false,
+    demo: false,
+    thumbnail: false,
+  },
+  {
+    title: 'Mini POSIX Shell',
+    major: false,
+    association: false,
+    description:
+      'A terminal REPL supporting commands (cd, ls, echo, pinfo), I/O redirection, and pipelining.',
+    tech: 'C++, STL',
+    special: false,
+    github: false,
+    demo: false,
+    thumbnail: false,
+  },
+  {
     title: 'SORT IT OUT - The Baby Version',
     major: false,
     association: false,
@@ -64,8 +100,8 @@ export const projects: Project[] = [
     major: true,
     association: 'Saveetha School of Engineering',
     description:
-      'Built a machine learning model to predict customer churn in the banking sector. Conducted a comparative analysis of five algorithms: XGBoost, Random Forest, Support Vector Machine (SVM), Decision Tree, and Logistic Regression. Performed extensive feature engineering and data preprocessing on customer demographic and transaction data. The project focused on evaluating accuracy, precision, recall, and F1-score across models to determine the most effective algorithm for churn prediction.',
-    tech: 'Python',
+      'Built and benchmarked ML models for churn prediction with Target Driven Encoding on categorical features. Random Forest achieved 86.14% accuracy, outperforming XGBoost (85.25%), SVM (79.81%), Logistic Regression (79.81%), and Decision Tree (78.62%). Validated with independent-sample T-tests (p=0.001) across 30 randomized train-test splits.',
+    tech: 'Python, Scikit-learn, XGBoost, Pandas',
     special: false,
     github: false,
     demo: false,

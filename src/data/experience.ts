@@ -15,15 +15,23 @@ export const experience: ExperienceCategory[] = [
     category: 'Internships',
     entries: [
       {
+        title: 'Technology Program Intern - Wells Fargo International',
+        duration: 'May 2026 – Jul 2026',
+        location: 'Hyderabad, India',
+        highlights: [
+          'Built an autonomous Agentic AI system (Google ADK, LangChain, LangGraph) to digitize a manual banking inquiry workflow',
+          'Reduced turnaround time from 2–8 hours to 20 minutes',
+        ],
+      },
+      {
         title: 'Software Engineer Intern - Ciranta IT Services (formerly Aspirant Labs)',
         duration: 'Oct 2023 – Apr 2024',
         location: 'Chennai, India',
         highlights: [
-          'Customized Odoo ERP systems for clients',
-          'Built custom modules like Appraisal System and Employee Portal',
-          'Integrated APIs and customized CRM, Sales, and Marketing modules',
-          'Created dynamic Email and SMS templates',
-          'Received Rising Star Award',
+          'Developed and customized Odoo ERP modules across HR, CRM, and marketing domains',
+          'Built an Employee Portal for attendance tracking, replacing a third-party tool (100% internal adoption)',
+          'Designed a Custom Appraisal System to digitize manual processes',
+          'Integrated Zoom API and exposed custom REST APIs for Odoo module data',
         ],
       },
     ],

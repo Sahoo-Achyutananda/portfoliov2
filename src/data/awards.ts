@@ -6,18 +6,23 @@ export interface Award {
 
 export const awards: Award[] = [
   {
-    id: 'award-one',
-    title: 'Award One',
-    description: 'Placeholder description for award one. Replace with real details.',
+    id: 'gate-cs-2025',
+    title: 'GATE CS 2025',
+    description: 'AIR 1814 (98.94 percentile)',
   },
   {
-    id: 'award-two',
-    title: 'Award Two',
-    description: 'Placeholder description for award two. Replace with real details.',
+    id: 'pgee',
+    title: 'PGEE',
+    description: 'Rank 150',
   },
   {
-    id: 'award-three',
-    title: 'Award Three',
-    description: 'Placeholder description for award three. Replace with real details.',
+    id: 'rising-star-award',
+    title: 'Rising Star Award',
+    description: 'Ciranta IT Services (2023)',
+  },
+  {
+    id: 'dsa-problems',
+    title: '800+ DSA Problems',
+    description: 'Solved across LeetCode & GeeksforGeeks',
   },
 ]

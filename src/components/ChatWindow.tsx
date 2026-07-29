@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { FinderWindow } from './FinderWindow'
+import { ChatCardCarousel } from './ChatCardCarousel'
 import { useTypewriter } from '../hooks/useTypewriter'
 import type { ChatMessage } from '../types/chat'
 import type { WindowChromeProps } from '../types/window'
@@ -69,19 +70,19 @@ export function ChatWindow({
             </p>
           )}
           {messages.map((m) => (
-            <div
-              key={m.id}
-              className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
-            >
-              <div
-                className={`max-w-[80%] border-2 border-black px-3 py-2 text-sm dark:border-neutral-700 ${
-                  m.role === 'user'
-                    ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900'
-                    : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200'
-                }`}
-              >
-                {m.content}
+            <div key={m.id} className="flex flex-col">
+              <div className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div
+                  className={`max-w-[80%] border-2 border-black px-3 py-2 text-sm dark:border-neutral-700 ${
+                    m.role === 'user'
+                      ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900'
+                      : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200'
+                  }`}
+                >
+                  {m.content}
+                </div>
               </div>
+              {m.cards && m.cards.length > 0 && <ChatCardCarousel cards={m.cards} />}
             </div>
           ))}
           {isSending && (
