@@ -53,7 +53,7 @@ export function ExperienceWindow({
                         onClick={() => setSelectedKey(key)}
                         className={`w-full truncate px-2 py-1.5 text-left text-sm ${
                           key === selectedKey
-                            ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900'
+                            ? 'bg-[var(--window-accent)] text-[var(--window-accent-foreground)]'
                             : 'text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800'
                         }`}
                       >

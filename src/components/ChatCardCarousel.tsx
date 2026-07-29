@@ -53,7 +53,7 @@ export function ChatCardCarousel({ cards }: ChatCardCarouselProps) {
             href={card.link}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 inline-block text-sm font-medium text-neutral-900 underline underline-offset-2 dark:text-neutral-100"
+            className="mt-2 inline-block text-sm font-medium text-[var(--window-accent)] underline underline-offset-2"
           >
             {card.linkLabel ?? 'View'}
           </a>

@@ -27,10 +27,10 @@ export function Heatmap({ data, weeks = 24 }: HeatmapProps) {
   const levelClass = (count: number) => {
     if (count === 0) return 'bg-neutral-200 dark:bg-neutral-700'
     const ratio = count / maxCount
-    if (ratio > 0.75) return 'bg-green-800'
-    if (ratio > 0.5) return 'bg-green-600'
-    if (ratio > 0.25) return 'bg-green-400'
-    return 'bg-green-300'
+    if (ratio > 0.75) return 'bg-[var(--window-accent)]/100'
+    if (ratio > 0.5) return 'bg-[var(--window-accent)]/75'
+    if (ratio > 0.25) return 'bg-[var(--window-accent)]/50'
+    return 'bg-[var(--window-accent)]/30'
   }
 
   const columns: { date: Date; count: number }[][] = []

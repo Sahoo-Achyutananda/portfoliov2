@@ -19,6 +19,10 @@ const EXAMPLE_PROMPTS = [
   'Show me your GitHub stats.',
 ]
 
+const EXAMPLE_LOADING_TEXT = [
+  '...',
+]
+
 export function ChatWindow({
   messages,
   isSending,
@@ -36,6 +40,7 @@ export function ChatWindow({
   const [isFocused, setIsFocused] = useState(false)
   const listRef = useRef<HTMLDivElement>(null)
   const typedPlaceholder = useTypewriter(EXAMPLE_PROMPTS)
+  const typedLoadingText = useTypewriter(EXAMPLE_LOADING_TEXT)
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight })
@@ -75,7 +80,7 @@ export function ChatWindow({
                 <div
                   className={`max-w-[80%] border-2 border-black px-3 py-2 text-sm dark:border-neutral-700 ${
                     m.role === 'user'
-                      ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900'
+                      ? 'bg-[var(--window-accent)] text-[var(--window-accent-foreground)]'
                       : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200'
                   }`}
                 >
@@ -87,8 +92,8 @@ export function ChatWindow({
           ))}
           {isSending && (
             <div className="flex justify-start">
-              <div className="max-w-[80%] border-2 border-black bg-neutral-100 px-3 py-2 text-sm text-neutral-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-500">
-                Thinking...
+              <div className="min-w-[10%] max-w-[80%] border-2 border-black bg-neutral-100 px-3 py-2 text-sm text-neutral-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-500">
+                {`Loading ${typedLoadingText}`}
               </div>
             </div>
           )}
@@ -105,12 +110,12 @@ export function ChatWindow({
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder={isFocused ? 'Type a message...' : `${typedPlaceholder}|`}
-            className="flex-1 border-2 border-black bg-neutral-100 px-4 py-2 text-sm text-neutral-800 outline-none placeholder:text-neutral-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:placeholder:text-neutral-500"
+            className="flex-1 border-2 border-black bg-neutral-100 px-4 py-2 text-sm text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-[var(--window-accent)] focus:ring-2 focus:ring-[var(--window-accent)] dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:placeholder:text-neutral-500"
           />
           <button
             type="submit"
             disabled={isSending}
-            className="shrink-0 border-2 border-black bg-neutral-900 px-4 py-2 font-display text-[11px] text-white disabled:opacity-40 enabled:hover:bg-neutral-700 dark:border-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:enabled:hover:bg-neutral-300"
+            className="shrink-0 border-2 border-black bg-[var(--window-accent)] px-4 py-2 font-display text-[11px] text-[var(--window-accent-foreground)] disabled:opacity-40 enabled:hover:brightness-90"
           >
             Send
           </button>

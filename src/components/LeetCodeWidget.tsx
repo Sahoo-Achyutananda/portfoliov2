@@ -113,8 +113,8 @@ export function LeetCodeWidget() {
           <>
             <div className="flex w-full items-center gap-4">
               <div className="flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-full border-4 border-black bg-neutral-900 text-white dark:border-neutral-600 dark:bg-neutral-100 dark:text-neutral-900">
-                <span className="font-display text-2xl">{stats.totalSolved}</span>
-                <span className="mt-1 text-xs text-neutral-300 dark:text-neutral-500">solved</span>
+                <span className="font-display text-xl">{stats.totalSolved}</span>
+                <span className="text-xs text-neutral-300 dark:text-neutral-500">solved</span>
               </div>
 
               <div className="flex flex-1 flex-col gap-3">

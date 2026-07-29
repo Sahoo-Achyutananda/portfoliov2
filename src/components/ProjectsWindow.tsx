@@ -37,7 +37,7 @@ export function ProjectsWindow({
                 onClick={() => setSelectedIndex(index)}
                 className={`w-full truncate px-2 py-1.5 text-left text-sm ${
                   index === selectedIndex
-                    ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900'
+                    ? 'bg-[var(--window-accent)] text-[var(--window-accent-foreground)]'
                     : 'text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800'
                 }`}
               >
@@ -80,7 +80,7 @@ export function ProjectsWindow({
                 href={selected.github}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm font-medium text-neutral-900 underline underline-offset-2 dark:text-neutral-100"
+                className="text-sm font-medium text-[var(--window-accent)] underline underline-offset-2"
               >
                 GitHub
               </a>
@@ -90,7 +90,7 @@ export function ProjectsWindow({
                 href={selected.demo}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm font-medium text-neutral-900 underline underline-offset-2 dark:text-neutral-100"
+                className="text-sm font-medium text-[var(--window-accent)] underline underline-offset-2"
               >
                 Live Demo
               </a>

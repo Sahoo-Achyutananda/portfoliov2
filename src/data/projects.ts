@@ -48,19 +48,7 @@ export const projects: Project[] = [
     thumbnail: false,
   },
   {
-    title: 'SORT IT OUT - The Baby Version',
-    major: false,
-    association: false,
-    description:
-      "Ever wondered how Bubble Sort bubbles, or why Quick Sort is so... quick? This project visualizes all your favorite sorting algorithms using nothing but raw HTML, CSS, and vanilla JavaScript. Features colorful animations, algorithm explanations, and occasional bugs where bars teleport to another dimension (thanks, async bugs!). Great for understanding time complexities and your own patience.",
-    tech: 'HTML, CSS, JavaScript',
-    special: ['My First Project'],
-    github: 'https://github.com/Sahoo-Achyutananda/Sorting_Algorithm_Visualizer',
-    demo: 'https://sorting-visualizer-achyutananda-sahoo.netlify.app/index.html',
-    thumbnail: '/projects/sortv1.png',
-  },
-  {
-    title: 'SORT IT OUT - React Version',
+    title: 'SORT IT OUT',
     major: true,
     association: false,
     description:

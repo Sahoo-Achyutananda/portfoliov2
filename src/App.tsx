@@ -11,6 +11,7 @@ import { GitHubWidget } from './components/GitHubWidget'
 import { useWindows } from './hooks/useWindows'
 import { useChatSession } from './hooks/useChatSession'
 import { useTheme } from './hooks/useTheme'
+import { useFullscreen } from './hooks/useFullscreen'
 import { awards } from './data/awards'
 import { certificates } from './data/certificates'
 import { paintings } from './data/paintings'
@@ -27,8 +28,8 @@ function getCenteredPosition() {
 
 function getRightSpacePosition() {
   return {
-    x: Math.max(0, window.innerWidth * (1 - CHAT_WINDOW_WIDTH_RATIO) - 10),
-    y: 10,
+    x: Math.max(0, window.innerWidth * (1 - CHAT_WINDOW_WIDTH_RATIO) - 15),
+    y: 55,
   }
 }
 
@@ -37,6 +38,7 @@ function App() {
     useWindows()
   const { messages, sendMessage, isSending } = useChatSession()
   const { theme, toggleTheme } = useTheme()
+  const { isFullscreen, toggleFullscreen } = useFullscreen()
 
   useEffect(() => {
     openWindow('chat', getRightSpacePosition())
@@ -56,6 +58,8 @@ function App() {
         onOpenChat={() => openWindow('chat', getRightSpacePosition())}
         theme={theme}
         onToggleTheme={toggleTheme}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={toggleFullscreen}
       />
 
       {windows.map((win) => {

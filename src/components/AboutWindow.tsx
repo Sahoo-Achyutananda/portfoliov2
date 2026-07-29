@@ -38,7 +38,7 @@ export function AboutWindow({
         <div className="flex items-center gap-3">
           <a
             href={`mailto:${profile.email}`}
-            className="text-sm font-medium text-neutral-900 underline underline-offset-2 dark:text-neutral-100"
+            className="text-sm font-medium text-[var(--window-accent)] underline underline-offset-2"
           >
             {profile.email}
           </a>
@@ -46,7 +46,7 @@ export function AboutWindow({
             href={profile.website}
             target="_blank"
             rel="noreferrer"
-            className="text-sm font-medium text-neutral-900 underline underline-offset-2 dark:text-neutral-100"
+            className="text-sm font-medium text-[var(--window-accent)] underline underline-offset-2"
           >
             Website
           </a>

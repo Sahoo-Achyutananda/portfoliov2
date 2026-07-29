@@ -56,12 +56,12 @@ export function FinderWindow({
       className={
         maximized
           ? 'fixed inset-4 z-0 flex flex-col overflow-hidden border-2 border-black bg-white dark:border-neutral-700 dark:bg-neutral-900'
-          : 'absolute flex max-w-[90vw] flex-col overflow-hidden border-2 border-black bg-white shadow-[6px_6px_0_0_#000] dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-[6px_6px_0_0_#000]'
+          : 'absolute flex max-w-[90vw] flex-col overflow-hidden border-2 border-black bg-white shadow-[6px_6px_0_0_var(--window-accent)] dark:border-neutral-700 dark:bg-neutral-900'
       }
       style={
         maximized
           ? { zIndex }
-          : { left: x, top: y, zIndex, width: width ?? '640px', height: height ?? '420px' }
+          : { left: x, top: y-50, zIndex, width: width ?? '840px', height: height ?? '520px' }
       }
       onPointerDownCapture={onFocus}
     >
@@ -77,14 +77,14 @@ export function FinderWindow({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="h-3 w-3 border border-black bg-neutral-400 hover:bg-neutral-500 dark:border-neutral-600 dark:bg-neutral-600 dark:hover:bg-neutral-500"
+          className="h-3 w-3 border border-black bg-red-400 hover:bg-red-500 dark:border-red-600 dark:bg-red-600 dark:hover:bg-red-500"
         />
-        <span className="h-3 w-3 border border-black bg-neutral-300 dark:border-neutral-600 dark:bg-neutral-500" />
+        {/* <span className="h-3 w-3 border border-black bg-neutral-300 dark:border-neutral-600 dark:bg-neutral-500" /> */}
         <button
           type="button"
           onClick={onToggleMaximize}
           aria-label={maximized ? 'Restore' : 'Maximize'}
-          className="h-3 w-3 border border-black bg-neutral-300 hover:bg-neutral-500 dark:border-neutral-600 dark:bg-neutral-500 dark:hover:bg-neutral-400"
+          className="h-3 w-3 border border-black bg-[var(--window-accent)] hover:brightness-90 dark:border-yellow-600"
         />
         <span className="ml-2 font-display text-[13px] text-neutral-700 dark:text-neutral-300">{title}</span>
       </div>
