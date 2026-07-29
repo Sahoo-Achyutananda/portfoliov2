@@ -37,10 +37,10 @@ export function ExperienceWindow({
       onToggleMaximize={onToggleMaximize}
     >
       <div className="flex h-full">
-        <div className="w-52 shrink-0 space-y-3 overflow-y-auto border-r-2 border-black p-2">
+        <div className="w-52 shrink-0 space-y-3 overflow-y-auto border-r-2 border-black p-2 dark:border-neutral-700">
           {experience.map((group) => (
             <div key={group.category}>
-              <p className="px-2 py-1 font-display text-[7px] text-neutral-500">
+              <p className="px-2 py-1 font-display text-[11px] text-neutral-500 dark:text-neutral-500">
                 {group.category.toUpperCase()}
               </p>
               <ul className="space-y-1">
@@ -53,8 +53,8 @@ export function ExperienceWindow({
                         onClick={() => setSelectedKey(key)}
                         className={`w-full truncate px-2 py-1.5 text-left text-sm ${
                           key === selectedKey
-                            ? 'bg-neutral-900 text-white'
-                            : 'text-neutral-700 hover:bg-neutral-100'
+                            ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900'
+                            : 'text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800'
                         }`}
                       >
                         {entry.title}
@@ -69,12 +69,14 @@ export function ExperienceWindow({
 
         {selected && (
           <div className="flex-1 overflow-y-auto p-5">
-            <h3 className="font-display text-[10px] text-neutral-900">{selected.title}</h3>
-            <p className="mt-2 text-sm text-neutral-500">
+            <h3 className="font-display text-[13px] text-neutral-900 dark:text-neutral-100">
+              {selected.title}
+            </h3>
+            <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
               {selected.duration}
               {selected.location ? ` · ${selected.location}` : ''}
             </p>
-            <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-neutral-700">
+            <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-neutral-700 dark:text-neutral-300">
               {selected.highlights.map((highlight) => (
                 <li key={highlight}>{highlight}</li>
               ))}

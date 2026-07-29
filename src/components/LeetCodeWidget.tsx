@@ -38,13 +38,13 @@ function DifficultyBar({ label, solved, total, color }: DifficultyBarProps) {
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex items-center justify-between text-xs text-neutral-600">
+      <div className="flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400">
         <span>{label}</span>
         <span>
           {solved}/{total}
         </span>
       </div>
-      <div className="h-2.5 w-full border border-black bg-neutral-200">
+      <div className="h-2.5 w-full border border-black bg-neutral-200 dark:border-neutral-700 dark:bg-neutral-700">
         <div className={`h-full ${color}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -53,7 +53,7 @@ function DifficultyBar({ label, solved, total, color }: DifficultyBarProps) {
 
 export function LeetCodeWidget() {
   const { stats, isLoading, error } = useLeetCodeStats()
-  const [pos, setPos] = useState({ x: 480, y: 96 })
+  const [pos, setPos] = useState({ x: 180, y: 36 })
   const dragOrigin = useRef<{
     pointerX: number
     pointerY: number
@@ -78,7 +78,7 @@ export function LeetCodeWidget() {
 
   return (
     <div
-      className="absolute z-0 flex w-80 cursor-grab flex-col border-2 border-black bg-white active:cursor-grabbing"
+      className="absolute z-0 flex w-80 cursor-grab flex-col border-2 border-black bg-white active:cursor-grabbing dark:border-neutral-700 dark:bg-neutral-900"
       style={{ left: pos.x, top: pos.y }}
       onPointerDown={handleDragStart}
       onPointerMove={handleDragMove}
@@ -87,20 +87,24 @@ export function LeetCodeWidget() {
       {HANDLE_POSITIONS.map((position) => (
         <span
           key={position}
-          className={`pointer-events-none absolute z-10 h-2 w-2 border border-black bg-white ${position}`}
+          className={`pointer-events-none absolute z-10 h-2 w-2 border border-black bg-white dark:border-neutral-700 dark:bg-neutral-900 ${position}`}
         />
       ))}
 
-      <div className="flex items-center justify-center gap-2 border-b-2 border-black py-2.5">
+      <div className="flex items-center justify-center gap-2 border-b-2 border-black py-2.5 dark:border-neutral-700 dark:text-neutral-100">
         <Code2 size={16} />
         <span className="font-display text-xs">LeetCode</span>
       </div>
 
       <div className="flex flex-col gap-4 p-4">
-        {isLoading && <p className="py-6 text-center text-sm text-neutral-500">Loading...</p>}
+        {isLoading && (
+          <p className="py-6 text-center text-sm text-neutral-500 dark:text-neutral-500">
+            Loading...
+          </p>
+        )}
 
         {error && !isLoading && (
-          <p className="py-6 text-center text-sm text-neutral-500">
+          <p className="py-6 text-center text-sm text-neutral-500 dark:text-neutral-500">
             Couldn&apos;t load LeetCode stats.
           </p>
         )}
@@ -108,9 +112,9 @@ export function LeetCodeWidget() {
         {stats && (
           <>
             <div className="flex w-full items-center gap-4">
-              <div className="flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-full border-4 border-black bg-neutral-900 text-white">
+              <div className="flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-full border-4 border-black bg-neutral-900 text-white dark:border-neutral-600 dark:bg-neutral-100 dark:text-neutral-900">
                 <span className="font-display text-2xl">{stats.totalSolved}</span>
-                <span className="mt-1 text-xs text-neutral-300">solved</span>
+                <span className="mt-1 text-xs text-neutral-300 dark:text-neutral-500">solved</span>
               </div>
 
               <div className="flex flex-1 flex-col gap-3">
@@ -127,7 +131,7 @@ export function LeetCodeWidget() {
             </div>
 
             <div className="w-full">
-              <p className="mb-1.5 text-xs text-neutral-500">Submissions</p>
+              <p className="mb-1.5 text-xs text-neutral-500 dark:text-neutral-500">Submissions</p>
               <Heatmap data={stats.submissionCalendar} />
             </div>
           </>

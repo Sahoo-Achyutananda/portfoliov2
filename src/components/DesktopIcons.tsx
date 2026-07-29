@@ -14,12 +14,12 @@ function DesktopIcon({ label, icon: Icon, onClick }: DesktopIconProps) {
       type="button"
       onClick={onClick}
       title={label}
-      className="flex w-20 flex-col items-center gap-1.5 px-1 py-2 hover:bg-black/5"
+      className="flex w-20 flex-col items-center gap-1.5 px-1 py-2 hover:bg-black/5 dark:hover:bg-white/10"
     >
-      <span className="flex h-12 w-12 items-center justify-center border-2 border-black bg-neutral-900 text-white">
+      <span className="flex h-12 w-12 items-center justify-center border-2 border-black bg-neutral-900 text-white dark:border-neutral-700">
         <Icon size={22} />
       </span>
-      <span className="whitespace-nowrap font-display text-[7px] leading-[1.4] text-neutral-700">
+      <span className="whitespace-nowrap font-display text-[11px] leading-[1.4] text-neutral-700 dark:text-neutral-300">
         {label}
       </span>
     </button>

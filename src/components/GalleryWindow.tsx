@@ -51,12 +51,12 @@ export function GalleryWindow({
             type="button"
             onClick={goPrev}
             aria-label={`Previous ${title.toLowerCase()}`}
-            className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black bg-neutral-200 text-neutral-700 hover:bg-neutral-300"
+            className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black bg-neutral-200 text-neutral-700 hover:bg-neutral-300 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
           >
             &#8592;
           </button>
 
-          <div className="flex h-full min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden border-2 border-black bg-neutral-100">
+          <div className="flex h-full min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden border-2 border-black bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800">
             {current.src ? (
               <img
                 src={current.src}
@@ -64,7 +64,9 @@ export function GalleryWindow({
                 className="max-h-full max-w-full object-contain"
               />
             ) : (
-              <span className="text-sm text-neutral-800">{current.title} image placeholder</span>
+              <span className="text-sm text-neutral-800 dark:text-neutral-300">
+                {current.title} image placeholder
+              </span>
             )}
           </div>
 
@@ -72,18 +74,22 @@ export function GalleryWindow({
             type="button"
             onClick={goNext}
             aria-label={`Next ${title.toLowerCase()}`}
-            className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black bg-neutral-200 text-neutral-700 hover:bg-neutral-300"
+            className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black bg-neutral-200 text-neutral-700 hover:bg-neutral-300 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
           >
             &#8594;
           </button>
         </div>
 
         <div className="text-center">
-          <h3 className="font-display text-[10px] text-neutral-800">{current.title}</h3>
+          <h3 className="font-display text-[13px] text-neutral-800 dark:text-neutral-100">
+            {current.title}
+          </h3>
           {current.description && (
-            <p className="mt-1 text-sm text-neutral-600">{current.description}</p>
+            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+              {current.description}
+            </p>
           )}
-          <p className="mt-2 text-xs text-neutral-400">
+          <p className="mt-2 text-xs text-neutral-400 dark:text-neutral-500">
             {index + 1} / {items.length}
           </p>
         </div>

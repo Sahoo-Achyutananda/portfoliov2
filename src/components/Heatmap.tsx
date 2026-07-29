@@ -25,7 +25,7 @@ export function Heatmap({ data, weeks = 24 }: HeatmapProps) {
   const maxCount = Math.max(1, ...days.map((d) => d.count))
 
   const levelClass = (count: number) => {
-    if (count === 0) return 'bg-neutral-200'
+    if (count === 0) return 'bg-neutral-200 dark:bg-neutral-700'
     const ratio = count / maxCount
     if (ratio > 0.75) return 'bg-green-800'
     if (ratio > 0.5) return 'bg-green-600'
@@ -46,7 +46,7 @@ export function Heatmap({ data, weeks = 24 }: HeatmapProps) {
             <div
               key={j}
               title={`${day.date.toDateString()}: ${day.count} submission${day.count === 1 ? '' : 's'}`}
-              className={`aspect-square w-full border border-black/10 ${levelClass(day.count)}`}
+              className={`aspect-square w-full border border-black/10 dark:border-white/10 ${levelClass(day.count)}`}
             />
           ))}
         </div>

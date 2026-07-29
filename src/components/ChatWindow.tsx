@@ -64,7 +64,7 @@ export function ChatWindow({
       <div className="flex h-full flex-col">
         <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto p-4">
           {messages.length === 0 && (
-            <p className="mt-6 text-center text-sm text-neutral-400">
+            <p className="mt-6 text-center text-sm text-neutral-400 dark:text-neutral-500">
               Ask a question to get started.
             </p>
           )}
@@ -74,8 +74,10 @@ export function ChatWindow({
               className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
-                className={`max-w-[80%] border-2 border-black px-3 py-2 text-sm ${
-                  m.role === 'user' ? 'bg-neutral-900 text-white' : 'bg-neutral-100 text-neutral-800'
+                className={`max-w-[80%] border-2 border-black px-3 py-2 text-sm dark:border-neutral-700 ${
+                  m.role === 'user'
+                    ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900'
+                    : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200'
                 }`}
               >
                 {m.content}
@@ -84,7 +86,7 @@ export function ChatWindow({
           ))}
           {isSending && (
             <div className="flex justify-start">
-              <div className="max-w-[80%] border-2 border-black bg-neutral-100 px-3 py-2 text-sm text-neutral-400">
+              <div className="max-w-[80%] border-2 border-black bg-neutral-100 px-3 py-2 text-sm text-neutral-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-500">
                 Thinking...
               </div>
             </div>
@@ -93,7 +95,7 @@ export function ChatWindow({
 
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-2 border-t-2 border-black p-3"
+          className="flex items-center gap-2 border-t-2 border-black p-3 dark:border-neutral-700"
         >
           <input
             type="text"
@@ -102,12 +104,12 @@ export function ChatWindow({
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder={isFocused ? 'Type a message...' : `${typedPlaceholder}|`}
-            className="flex-1 border-2 border-black bg-neutral-100 px-4 py-2 text-sm text-neutral-800 outline-none placeholder:text-neutral-400"
+            className="flex-1 border-2 border-black bg-neutral-100 px-4 py-2 text-sm text-neutral-800 outline-none placeholder:text-neutral-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:placeholder:text-neutral-500"
           />
           <button
             type="submit"
             disabled={isSending}
-            className="shrink-0 border-2 border-black bg-neutral-900 px-4 py-2 font-display text-[9px] text-white disabled:opacity-40 enabled:hover:bg-neutral-700"
+            className="shrink-0 border-2 border-black bg-neutral-900 px-4 py-2 font-display text-[11px] text-white disabled:opacity-40 enabled:hover:bg-neutral-700 dark:border-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:enabled:hover:bg-neutral-300"
           >
             Send
           </button>

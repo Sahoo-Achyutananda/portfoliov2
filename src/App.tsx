@@ -10,6 +10,7 @@ import { LeetCodeWidget } from './components/LeetCodeWidget'
 import { GitHubWidget } from './components/GitHubWidget'
 import { useWindows } from './hooks/useWindows'
 import { useChatSession } from './hooks/useChatSession'
+import { useTheme } from './hooks/useTheme'
 import { awards } from './data/awards'
 import { certificates } from './data/certificates'
 import { paintings } from './data/paintings'
@@ -26,8 +27,8 @@ function getCenteredPosition() {
 
 function getRightSpacePosition() {
   return {
-    x: Math.max(0, window.innerWidth * (1 - CHAT_WINDOW_WIDTH_RATIO)),
-    y: 0,
+    x: Math.max(0, window.innerWidth * (1 - CHAT_WINDOW_WIDTH_RATIO) - 10),
+    y: 10,
   }
 }
 
@@ -35,14 +36,15 @@ function App() {
   const { windows, openWindow, closeWindow, focusWindow, moveWindow, toggleMaximize } =
     useWindows()
   const { messages, sendMessage, isSending } = useChatSession()
+  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
-    openWindow('about', getCenteredPosition())
     openWindow('chat', getRightSpacePosition())
+    openWindow('about', getCenteredPosition())
   }, [openWindow])
 
   return (
-    <div className="relative flex min-h-screen flex-col gap-6 bg-white p-6 pb-24">
+    <div className="relative flex min-h-screen flex-col gap-6 bg-white p-6 pb-24 dark:bg-neutral-950">
       <div className="flex-1" />
 
       <LeetCodeWidget />
@@ -52,6 +54,8 @@ function App() {
       <Dock
         onOpenAbout={() => openWindow('about', getCenteredPosition())}
         onOpenChat={() => openWindow('chat', getRightSpacePosition())}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {windows.map((win) => {
