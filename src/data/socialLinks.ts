@@ -1,11 +1,17 @@
-import type { IconType } from 'react-icons'
-import { SiFacebook, SiGeeksforgeeks, SiGithub, SiGmail, SiInstagram, SiLeetcode } from 'react-icons/si'
-import { FaLinkedin } from 'react-icons/fa'
+import type { ComponentType } from 'react'
+import { SiGeeksforgeeks, SiLeetcode } from 'react-icons/si'
+import {
+  EnvelopePixelIcon,
+  FacebookPixelIcon,
+  GitHubPixelIcon,
+  InstagramPixelIcon,
+  LinkedInPixelIcon,
+} from '../components/icons/pixelIcons'
 
 export interface SocialLink {
   label: string
   href: string
-  icon: IconType
+  icon: ComponentType<{ size?: number; className?: string }>
 }
 
 export const socialLinks: SocialLink[] = [
@@ -22,26 +28,26 @@ export const socialLinks: SocialLink[] = [
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/achyutananda-sahoo/',
-    icon: FaLinkedin,
+    icon: LinkedInPixelIcon,
   },
   {
     label: 'Instagram',
     href: 'https://www.instagram.com/YOUR_INSTAGRAM_HANDLE/',
-    icon: SiInstagram,
+    icon: InstagramPixelIcon,
   },
   {
     label: 'GitHub',
     href: 'https://github.com/Sahoo-Achyutananda',
-    icon: SiGithub,
+    icon: GitHubPixelIcon,
   },
   {
     label: 'Facebook',
     href: 'https://www.facebook.com/YOUR_FACEBOOK_HANDLE',
-    icon: SiFacebook,
+    icon: FacebookPixelIcon,
   },
   {
     label: 'Gmail',
     href: 'mailto:your.email@gmail.com',
-    icon: SiGmail,
+    icon: EnvelopePixelIcon,
   },
 ]

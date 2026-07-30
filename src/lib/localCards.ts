@@ -2,7 +2,10 @@ import { projects } from '../data/projects'
 import { experience } from '../data/experience'
 import { awards } from '../data/awards'
 import { certificates } from '../data/certificates'
+import { paintings } from '../data/paintings'
 import type { ChatCard } from '../types/chat'
+
+const RESUME_PATH = '/RESUME_ACHYUTANANDA_SAHOO.pdf'
 
 export function projectsToCards(): ChatCard[] {
   return projects.map((p) => {
@@ -34,4 +37,19 @@ export function awardsToCards(): ChatCard[] {
 
 export function certificatesToCards(): ChatCard[] {
   return certificates.map((c) => ({ title: c.title, image: c.src }))
+}
+
+export function paintingsToCards(): ChatCard[] {
+  return paintings.map((p) => ({ title: p.title, image: p.src }))
+}
+
+export function resumeToCards(): ChatCard[] {
+  return [
+    {
+      title: 'Resume.pdf',
+      description: 'View or download my full resume.',
+      link: RESUME_PATH,
+      linkLabel: 'Open Resume',
+    },
+  ]
 }

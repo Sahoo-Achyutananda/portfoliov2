@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const BREAKPOINT = '(max-width: 1023px)'
+const BREAKPOINT = '(max-width: 1024px)'
 
 export function useIsMobile(): boolean {
   const [isMobile, setIsMobile] = useState(() => window.matchMedia(BREAKPOINT).matches)

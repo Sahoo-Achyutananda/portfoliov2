@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { ChatCardCarousel } from './ChatCardCarousel'
 import { LeetCodeStatsCard } from './LeetCodeStatsCard'
 import { GitHubStatsCard } from './GitHubStatsCard'
@@ -59,13 +61,19 @@ export function ChatConversation({
           <div key={m.id} className="flex flex-col">
             <div className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               <div
-                className={`max-w-[80%] border-2 border-black px-3 py-2 text-sm dark:border-neutral-700 ${
+                className={`max-w-[80%] overflow-hidden border-2 border-black px-3 py-2 text-sm break-words dark:border-neutral-700 ${
                   m.role === 'user'
                     ? 'bg-[var(--window-accent)] text-[var(--window-accent-foreground)]'
                     : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200'
                 }`}
               >
-                {m.content}
+                {m.role === 'assistant' ? (
+                  <div className="flex flex-col gap-2 [&_a]:break-words [&_a]:text-[var(--window-accent)] [&_a]:underline [&_a]:underline-offset-2 [&_code]:break-words [&_code]:bg-black/10 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-xs [&_li]:mt-0.5 [&_ol]:list-decimal [&_ol]:pl-4 [&_pre]:overflow-x-auto [&_pre]:bg-black/10 [&_pre]:p-2 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-4 dark:[&_code]:bg-white/10 dark:[&_pre]:bg-white/10">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+                  </div>
+                ) : (
+                  m.content
+                )}
               </div>
             </div>
             {m.cards && m.cards.length > 0 && <ChatCardCarousel cards={m.cards} />}

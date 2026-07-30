@@ -2,15 +2,16 @@ import { useEffect, useState } from 'react'
 import { Dock } from './components/Dock'
 import { DesktopIcons } from './components/DesktopIcons'
 import { AboutWindow } from './components/AboutWindow'
-import { ChatWindow } from './components/ChatWindow'
 import { ProjectsWindow } from './components/ProjectsWindow'
 import { ExperienceWindow } from './components/ExperienceWindow'
 import { GalleryWindow } from './components/GalleryWindow'
 import { ResumeWindow } from './components/ResumeWindow'
 import { BootScreen } from './components/BootScreen'
 import { MobileChatView } from './components/MobileChatView'
-import { LeetCodeWidget } from './components/LeetCodeWidget'
-import { GitHubWidget } from './components/GitHubWidget'
+import { WidgetsPanel } from './components/WidgetsPanel'
+import { ChatPanel } from './components/ChatPanel'
+import { AboutDesktopCard } from './components/AboutDesktopCard'
+import { AboutMobileModal } from './components/AboutMobileModal'
 import { useWindows } from './hooks/useWindows'
 import { useChatSession } from './hooks/useChatSession'
 import { useTheme } from './hooks/useTheme'
@@ -29,13 +30,6 @@ function getCenteredPosition() {
   }
 }
 
-function getRightSpacePosition() {
-  return {
-    x: 10,
-    y: 60,
-  }
-}
-
 function App() {
   const { windows, openWindow, closeWindow, focusWindow, moveWindow, toggleMaximize } =
     useWindows()
@@ -44,11 +38,9 @@ function App() {
   const { isFullscreen, toggleFullscreen } = useFullscreen()
   const isMobile = useIsMobile()
   const [isBooting, setIsBooting] = useState(true)
-
-  useEffect(() => {
-    openWindow('chat', getRightSpacePosition())
-    openWindow('about', getCenteredPosition())
-  }, [openWindow])
+  const [isChatOpen, setIsChatOpen] = useState(true)
+  const [isWidgetsOpen, setIsWidgetsOpen] = useState(false)
+  const [isAboutOpen, setIsAboutOpen] = useState(true)
 
   useEffect(() => {
     const timer = setTimeout(() => setIsBooting(false), 1500)
@@ -64,7 +56,9 @@ function App() {
           onSend={sendMessage}
           onAddCardMessage={addCardMessage}
           onAddWidgetMessage={addWidgetMessage}
+          onOpenAbout={() => setIsAboutOpen(true)}
         />
+        <AboutMobileModal open={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
         {isBooting && <BootScreen />}
       </>
     )
@@ -74,17 +68,28 @@ function App() {
     <div className="relative flex min-h-screen flex-col gap-6 bg-white p-6 pb-24 dark:bg-neutral-950">
       <div className="flex-1" />
 
-      <LeetCodeWidget />
-      <GitHubWidget />
+      <AboutDesktopCard />
       <DesktopIcons onOpen={openWindow} />
 
       <Dock
         onOpenAbout={() => openWindow('about', getCenteredPosition())}
-        onOpenChat={() => openWindow('chat', getRightSpacePosition())}
+        onToggleWidgets={() => setIsWidgetsOpen((prev) => !prev)}
+        isWidgetsOpen={isWidgetsOpen}
+        onToggleChat={() => setIsChatOpen((prev) => !prev)}
+        isChatOpen={isChatOpen}
         theme={theme}
         onToggleTheme={toggleTheme}
         isFullscreen={isFullscreen}
         onToggleFullscreen={toggleFullscreen}
+      />
+
+      <WidgetsPanel open={isWidgetsOpen} onClose={() => setIsWidgetsOpen(false)} />
+      <ChatPanel
+        open={isChatOpen}
+        onClose={() => setIsChatOpen(false)}
+        messages={messages}
+        isSending={isSending}
+        onSend={sendMessage}
       />
 
       {windows.map((win) => {
@@ -100,16 +105,6 @@ function App() {
         }
 
         if (win.type === 'about') return <AboutWindow key={win.id} {...shared} />
-        if (win.type === 'chat')
-          return (
-            <ChatWindow
-              key={win.id}
-              messages={messages}
-              isSending={isSending}
-              onSend={sendMessage}
-              {...shared}
-            />
-          )
         if (win.type === 'projects') return <ProjectsWindow key={win.id} {...shared} />
         if (win.type === 'experience') return <ExperienceWindow key={win.id} {...shared} />
         if (win.type === 'resume') return <ResumeWindow key={win.id} {...shared} />

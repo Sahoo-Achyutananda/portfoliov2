@@ -12,8 +12,10 @@ export function Heatmap({ data, weeks = 24 }: HeatmapProps) {
 
   const today = new Date()
   today.setHours(0, 0, 0, 0)
-  const start = new Date(today)
-  start.setDate(start.getDate() - (weeks * 7 - 1) - today.getDay())
+  const end = new Date(today)
+  end.setDate(today.getDate() + (6 - today.getDay())) // Saturday of the current week
+  const start = new Date(end)
+  start.setDate(end.getDate() - (weeks * 7 - 1))
 
   const days: { date: Date; count: number }[] = []
   for (let i = 0; i < weeks * 7; i++) {

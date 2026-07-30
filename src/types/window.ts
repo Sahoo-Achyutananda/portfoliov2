@@ -1,6 +1,5 @@
 export type AppWindowType =
   | 'about'
-  | 'chat'
   | 'projects'
   | 'experience'
   | 'awards'

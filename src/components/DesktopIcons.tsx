@@ -6,7 +6,7 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from 'react'
-import { FileText, Folder, Image } from 'lucide-react'
+import { FilePixelIcon, FolderPixelIcon, ImagePixelIcon } from './icons/pixelIcons'
 import type { AppWindowType } from '../types/window'
 
 const DRAG_THRESHOLD = 4
@@ -95,12 +95,12 @@ const ITEMS: {
   label: string
   icon: ComponentType<{ size?: number; className?: string }>
 }[] = [
-  { type: 'projects', label: 'Projects', icon: Folder },
-  { type: 'experience', label: 'Experience', icon: Folder },
-  { type: 'awards', label: 'Awards', icon: Image },
-  { type: 'certificates', label: 'Certificates', icon: Image },
-  { type: 'paintings', label: 'Paintings', icon: Image },
-  { type: 'resume', label: 'Resume.pdf', icon: FileText },
+  { type: 'projects', label: 'Projects', icon: FolderPixelIcon },
+  { type: 'experience', label: 'Experience', icon: FolderPixelIcon },
+  { type: 'awards', label: 'Awards', icon: ImagePixelIcon },
+  { type: 'certificates', label: 'Certificates', icon: ImagePixelIcon },
+  { type: 'paintings', label: 'Paintings', icon: ImagePixelIcon },
+  { type: 'resume', label: 'Resume.pdf', icon: FilePixelIcon },
 ]
 
 const ICON_SPACING = 88

@@ -8,20 +8,23 @@ interface ChatCardCarouselProps {
 export function ChatCardCarousel({ cards }: ChatCardCarouselProps) {
   const [index, setIndex] = useState(0)
   const card = cards[index]
+  const hasMultiple = cards.length > 1
 
   const goPrev = () => setIndex((i) => (i - 1 + cards.length) % cards.length)
   const goNext = () => setIndex((i) => (i + 1) % cards.length)
 
   return (
     <div className="mt-2 flex w-full items-stretch gap-2">
-      <button
-        type="button"
-        onClick={goPrev}
-        aria-label="Previous"
-        className="flex w-7 shrink-0 items-center justify-center border-2 border-black bg-neutral-200 text-neutral-700 hover:bg-neutral-300 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
-      >
-        &#8592;
-      </button>
+      {hasMultiple && (
+        <button
+          type="button"
+          onClick={goPrev}
+          aria-label="Previous"
+          className="flex w-7 shrink-0 items-center justify-center border-2 border-black bg-neutral-200 text-neutral-700 hover:bg-neutral-300 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
+        >
+          &#8592;
+        </button>
+      )}
 
       <div className="min-w-0 flex-1 border-2 border-black bg-white p-3 dark:border-neutral-700 dark:bg-neutral-900">
         {card.image && (
@@ -59,19 +62,23 @@ export function ChatCardCarousel({ cards }: ChatCardCarouselProps) {
           </a>
         )}
 
-        <p className="mt-2 text-right text-xs text-neutral-400 dark:text-neutral-500">
-          {index + 1} / {cards.length}
-        </p>
+        {hasMultiple && (
+          <p className="mt-2 text-right text-xs text-neutral-400 dark:text-neutral-500">
+            {index + 1} / {cards.length}
+          </p>
+        )}
       </div>
 
-      <button
-        type="button"
-        onClick={goNext}
-        aria-label="Next"
-        className="flex w-7 shrink-0 items-center justify-center border-2 border-black bg-neutral-200 text-neutral-700 hover:bg-neutral-300 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
-      >
-        &#8594;
-      </button>
+      {hasMultiple && (
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label="Next"
+          className="flex w-7 shrink-0 items-center justify-center border-2 border-black bg-neutral-200 text-neutral-700 hover:bg-neutral-300 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
+        >
+          &#8594;
+        </button>
+      )}
     </div>
   )
 }
