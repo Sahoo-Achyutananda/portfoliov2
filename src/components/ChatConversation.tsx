@@ -67,11 +67,21 @@ export function ChatConversation({
       {quickActions}
 
       <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
-        {messages.length === 0 && (
-          <p className="mt-6 text-center text-sm text-neutral-400 dark:text-neutral-500">
-            Ask a question to get started.
-          </p>
-        )}
+        {messages.length === 0 &&
+          (quickActions ? (
+            <p className="mt-6 px-4 text-center text-sm text-neutral-400 dark:text-neutral-500">
+              Those buttons up top? Basically my skill bar — tap{' '}
+              <span className="font-medium text-neutral-500 dark:text-neutral-400">/paintings</span>{' '}
+              to see the paintings I've made, or any of the others. Or just type a question below.
+            </p>
+          ) : (
+            <p className="mt-6 px-4 text-center text-sm text-neutral-400 dark:text-neutral-500">
+              Ask a question, or type a command like{' '}
+              <span className="font-medium text-neutral-500 dark:text-neutral-400">/projects</span> or{' '}
+              <span className="font-medium text-neutral-500 dark:text-neutral-400">/resume</span> to
+              get started.
+            </p>
+          ))}
         {messages.map((m) => (
           <div key={m.id} className="flex flex-col">
             <div className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>

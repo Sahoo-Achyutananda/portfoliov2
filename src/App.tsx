@@ -57,6 +57,10 @@ function App() {
           onAddCardMessage={addCardMessage}
           onAddWidgetMessage={addWidgetMessage}
           onOpenAbout={() => setIsAboutOpen(true)}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={toggleFullscreen}
         />
         <AboutMobileModal open={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
         {isBooting && <BootScreen />}
