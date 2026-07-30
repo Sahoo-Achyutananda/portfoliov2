@@ -36,9 +36,9 @@ export function MobileChatView({
 }: MobileChatViewProps) {
   return (
     <div className="fixed inset-0 flex flex-col overflow-hidden border-2 border-black bg-white dark:border-neutral-700 dark:bg-neutral-900">
-      <div className="relative flex shrink-0 items-center justify-center border-b-2 border-black py-2.5 dark:border-neutral-700">
+      <div className="relative flex shrink-0 items-center border-b-2 border-black py-2.5 pl-3 dark:border-neutral-700">
         <span className="font-display text-xs text-neutral-800 dark:text-neutral-100">
-          Achyutananda 
+          Achyutananda
         </span>
         <div className="absolute right-3 flex items-center gap-2">
           <button
