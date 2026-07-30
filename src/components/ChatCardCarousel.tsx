@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ImageLightbox } from './ImageLightbox'
 import type { ChatCard } from '../types/chat'
 
 interface ChatCardCarouselProps {
@@ -7,6 +8,7 @@ interface ChatCardCarouselProps {
 
 export function ChatCardCarousel({ cards }: ChatCardCarouselProps) {
   const [index, setIndex] = useState(0)
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const card = cards[index]
   const hasMultiple = cards.length > 1
 
@@ -28,13 +30,21 @@ export function ChatCardCarousel({ cards }: ChatCardCarouselProps) {
 
       <div className="min-w-0 flex-1 border-2 border-black bg-white p-3 dark:border-neutral-700 dark:bg-neutral-900">
         {card.image && (
-          <div className="mb-2 flex h-64 w-full items-center justify-center overflow-hidden border-2 border-black bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800">
+          <button
+            type="button"
+            onClick={() => setIsLightboxOpen(true)}
+            aria-label={`Enlarge ${card.title}`}
+            className="mb-2 flex h-64 w-full cursor-zoom-in items-center justify-center overflow-hidden border-2 border-black bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800"
+          >
             <img
               src={card.image}
               alt={card.title}
               className="max-h-full max-w-full object-contain"
             />
-          </div>
+          </button>
+        )}
+        {card.image && isLightboxOpen && (
+          <ImageLightbox src={card.image} alt={card.title} onClose={() => setIsLightboxOpen(false)} />
         )}
 
         <h4 className="font-display text-[11px] text-neutral-900 dark:text-neutral-100">

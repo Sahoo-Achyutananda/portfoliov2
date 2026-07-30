@@ -1,13 +1,6 @@
 import { ChatConversation } from './ChatConversation'
 import { UserPixelIcon } from './icons/pixelIcons'
-import {
-  awardsToCards,
-  certificatesToCards,
-  experienceToCards,
-  paintingsToCards,
-  projectsToCards,
-  resumeToCards,
-} from '../lib/localCards'
+import { CARD_QUICK_ACTIONS, WIDGET_QUICK_ACTIONS } from '../lib/chatCommands'
 import type { ChatCard, ChatMessage, ChatWidget } from '../types/chat'
 
 interface MobileChatViewProps {
@@ -18,20 +11,6 @@ interface MobileChatViewProps {
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   onOpenAbout: () => void
 }
-
-const CARD_QUICK_ACTIONS: { label: string; reply: string; getCards: () => ChatCard[] }[] = [
-  { label: '/projects', reply: 'Here are some of my projects:', getCards: projectsToCards },
-  { label: '/experience', reply: "Here's my work experience:", getCards: experienceToCards },
-  { label: '/awards', reply: 'Here are some of my awards and achievements:', getCards: awardsToCards },
-  { label: '/certificates', reply: 'Here are some of my certificates:', getCards: certificatesToCards },
-  { label: '/paintings', reply: 'Here are some of my paintings:', getCards: paintingsToCards },
-  { label: '/resume', reply: "Here's my resume:", getCards: resumeToCards },
-]
-
-const WIDGET_QUICK_ACTIONS: { label: string; reply: string; widget: ChatWidget }[] = [
-  { label: '/leetcode', reply: 'Here are my LeetCode stats:', widget: 'leetcode' },
-  { label: '/github', reply: 'Here are my GitHub stats:', widget: 'github' },
-]
 
 export function MobileChatView({
   messages,
@@ -45,7 +24,7 @@ export function MobileChatView({
     <div className="fixed inset-0 flex flex-col overflow-hidden border-2 border-black bg-white dark:border-neutral-700 dark:bg-neutral-900">
       <div className="relative flex shrink-0 items-center justify-center border-b-2 border-black py-2.5 dark:border-neutral-700">
         <span className="font-display text-xs text-neutral-800 dark:text-neutral-100">
-          Ask Me Anything
+          Achyutananda 
         </span>
         <button
           type="button"
@@ -63,6 +42,8 @@ export function MobileChatView({
           messages={messages}
           isSending={isSending}
           onSend={onSend}
+          onAddCardMessage={onAddCardMessage}
+          onAddWidgetMessage={onAddWidgetMessage}
           quickActions={
             <div className="flex gap-2 overflow-x-auto border-b-2 border-black p-3 dark:border-neutral-700">
               {CARD_QUICK_ACTIONS.map(({ label, reply, getCards }) => (

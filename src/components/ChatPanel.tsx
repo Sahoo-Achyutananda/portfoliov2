@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { ClosePixelIcon } from './icons/pixelIcons'
 import { ChatConversation } from './ChatConversation'
-import type { ChatMessage } from '../types/chat'
+import type { ChatCard, ChatMessage, ChatWidget } from '../types/chat'
 
 interface ChatPanelProps {
   open: boolean
@@ -9,9 +9,19 @@ interface ChatPanelProps {
   messages: ChatMessage[]
   isSending: boolean
   onSend: (text: string) => void
+  onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
+  onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
 }
 
-export function ChatPanel({ open, onClose, messages, isSending, onSend }: ChatPanelProps) {
+export function ChatPanel({
+  open,
+  onClose,
+  messages,
+  isSending,
+  onSend,
+  onAddCardMessage,
+  onAddWidgetMessage,
+}: ChatPanelProps) {
   useEffect(() => {
     if (!open) return
     const handleKey = (e: KeyboardEvent) => {
@@ -43,7 +53,13 @@ export function ChatPanel({ open, onClose, messages, isSending, onSend }: ChatPa
         </div>
 
         <div className="min-h-0 flex-1">
-          <ChatConversation messages={messages} isSending={isSending} onSend={onSend} />
+          <ChatConversation
+            messages={messages}
+            isSending={isSending}
+            onSend={onSend}
+            onAddCardMessage={onAddCardMessage}
+            onAddWidgetMessage={onAddWidgetMessage}
+          />
         </div>
       </div>
     </>

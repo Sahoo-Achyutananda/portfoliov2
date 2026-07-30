@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { Send } from 'lucide-react';
 import { ChatCardCarousel } from './ChatCardCarousel'
 import { LeetCodeStatsCard } from './LeetCodeStatsCard'
 import { GitHubStatsCard } from './GitHubStatsCard'
 import { useTypewriter } from '../hooks/useTypewriter'
-import type { ChatMessage } from '../types/chat'
+import { matchQuickAction } from '../lib/chatCommands'
+import type { ChatCard, ChatMessage, ChatWidget } from '../types/chat'
 
 interface ChatConversationProps {
   messages: ChatMessage[]
   isSending: boolean
   onSend: (text: string) => void
+  onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
+  onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   quickActions?: ReactNode
 }
 
@@ -28,6 +32,8 @@ export function ChatConversation({
   messages,
   isSending,
   onSend,
+  onAddCardMessage,
+  onAddWidgetMessage,
   quickActions,
 }: ChatConversationProps) {
   const [value, setValue] = useState('')
@@ -42,8 +48,17 @@ export function ChatConversation({
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    if (!value.trim()) return
-    onSend(value)
+    const trimmed = value.trim()
+    if (!trimmed) return
+
+    const action = matchQuickAction(trimmed)
+    if (action?.type === 'card') {
+      onAddCardMessage(action.label, action.reply, action.getCards())
+    } else if (action?.type === 'widget') {
+      onAddWidgetMessage(action.label, action.reply, action.widget)
+    } else {
+      onSend(trimmed)
+    }
     setValue('')
   }
 
@@ -116,7 +131,7 @@ export function ChatConversation({
           disabled={isSending}
           className="shrink-0 border-2 border-black bg-[var(--window-accent)] px-4 py-2 font-display text-[11px] text-[var(--window-accent-foreground)] disabled:opacity-40 enabled:hover:brightness-90"
         >
-          Send
+          <Send />
         </button>
       </form>
     </div>

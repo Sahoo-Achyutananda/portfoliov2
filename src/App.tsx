@@ -90,6 +90,8 @@ function App() {
         messages={messages}
         isSending={isSending}
         onSend={sendMessage}
+        onAddCardMessage={addCardMessage}
+        onAddWidgetMessage={addWidgetMessage}
       />
 
       {windows.map((win) => {

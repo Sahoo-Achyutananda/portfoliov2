@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FinderWindow } from './FinderWindow'
+import { ImageLightbox } from './ImageLightbox'
 import type { WindowChromeProps } from '../types/window'
 
 export interface GalleryItem {
@@ -26,6 +27,7 @@ export function GalleryWindow({
   onToggleMaximize,
 }: GalleryWindowProps) {
   const [index, setIndex] = useState(0)
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const current = items[index]
 
   const goPrev = () => setIndex((i) => (i - 1 + items.length) % items.length)
@@ -58,11 +60,18 @@ export function GalleryWindow({
 
           <div className="flex h-full min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden border-2 border-black bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800">
             {current.src ? (
-              <img
-                src={current.src}
-                alt={current.title}
-                className="max-h-full max-w-full object-contain"
-              />
+              <button
+                type="button"
+                onClick={() => setIsLightboxOpen(true)}
+                aria-label={`Enlarge ${current.title}`}
+                className="flex h-full w-full cursor-zoom-in items-center justify-center"
+              >
+                <img
+                  src={current.src}
+                  alt={current.title}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </button>
             ) : (
               <span className="text-sm text-neutral-800 dark:text-neutral-300">
                 {current.title} image placeholder
@@ -94,6 +103,10 @@ export function GalleryWindow({
           </p>
         </div>
       </div>
+
+      {current.src && isLightboxOpen && (
+        <ImageLightbox src={current.src} alt={current.title} onClose={() => setIsLightboxOpen(false)} />
+      )}
     </FinderWindow>
   )
 }

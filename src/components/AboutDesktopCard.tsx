@@ -39,10 +39,10 @@ export function AboutDesktopCard() {
 
   return (
     <div
-      className="absolute z-0 w-[clamp(240px,30vw,400px)] cursor-grab active:cursor-grabbing"
+      className="absolute z-0 w-[clamp(240px,40vw,50vw)] cursor-grab active:cursor-grabbing"
       style={{
         left: '50%',
-        top: '50%',
+        top: '45%',
         transform: `translate(calc(-50% + ${pos.x}px), calc(-50% + ${pos.y}px))`,
       }}
       onPointerDown={handleDragStart}
@@ -57,22 +57,22 @@ export function AboutDesktopCard() {
       ))}
 
       <div className="flex w-full flex-col gap-3 border-2 border-black bg-white p-[clamp(1.5rem,4vw,2.75rem)] dark:border-neutral-700 dark:bg-neutral-900">
-        <h2 className="text-[clamp(0.85rem,1.8vw,1.05rem)] font-display leading-snug text-neutral-900 dark:text-neutral-100">
+        <h2 className="text-[clamp(1.1rem,1.8vw,1.5rem)] font-display leading-snug text-neutral-900 dark:text-neutral-100">
           {profile.name}
         </h2>
-        <p className="text-[clamp(0.65rem,1.2vw,0.8rem)] text-neutral-500 dark:text-neutral-500">
+        <p className="text-[clamp(1rem,1.2vw,0.8rem)] text-neutral-500 dark:text-neutral-500">
           {getAge()} · {profile.location}
         </p>
-        <p className="text-[clamp(0.7rem,1.3vw,0.85rem)] leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p className="text-[clamp(1rem,1.1vw,1.3rem)] leading-relaxed text-neutral-600 dark:text-neutral-400">
           {profile.currentStatus}.
         </p>
-        <p className="text-[clamp(0.65rem,1.2vw,0.8rem)] leading-relaxed text-neutral-500 dark:text-neutral-500">
+        <p className="text-[clamp(1rem,1.1vw,1.3rem)] leading-relaxed text-neutral-500 dark:text-neutral-500">
           {profile.mostRecentRole}
         </p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
           <a
             href={`mailto:${profile.email}`}
-            className="text-[clamp(0.65rem,1.2vw,0.8rem)] font-medium text-[var(--window-accent)] underline underline-offset-2"
+            className="text-[clamp(1rem,1.1vw,1.3rem)] font-medium text-[var(--window-accent)] underline underline-offset-2"
           >
             {profile.email}
           </a>
@@ -80,7 +80,7 @@ export function AboutDesktopCard() {
             href={profile.website}
             target="_blank"
             rel="noreferrer"
-            className="text-[clamp(0.65rem,1.2vw,0.8rem)] font-medium text-[var(--window-accent)] underline underline-offset-2"
+            className="text-[clamp(1rem,1.1vw,1.3rem)] font-medium text-[var(--window-accent)] underline underline-offset-2"
           >
             Website
           </a>
