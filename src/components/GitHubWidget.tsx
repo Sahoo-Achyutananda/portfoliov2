@@ -40,23 +40,27 @@ function RepoRow({ repo }: { repo: PinnedRepo }) {
 
 export function GitHubWidget() {
   const { stats, isLoading, error } = useGitHubStats()
-  const [pos, setPos] = useState({ x: 520, y: 36 })
+  const [pos, setPos] = useState({ right: 150, y: 36 })
   const dragOrigin = useRef<{
     pointerX: number
     pointerY: number
-    x: number
+    right: number
     y: number
   } | null>(null)
 
-  const handleDragStart = (e: PointerEvent<HTMLDivElement>) => {
-    dragOrigin.current = { pointerX: e.clientX, pointerY: e.clientY, x: pos.x, y: pos.y }
+ const handleDragStart = (e: PointerEvent<HTMLDivElement>) => {
+    dragOrigin.current = { pointerX: e.clientX, pointerY: e.clientY, right: pos.right, y: pos.y }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
 
   const handleDragMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!dragOrigin.current) return
-    const { pointerX, pointerY, x, y } = dragOrigin.current
-    setPos({ x: x + (e.clientX - pointerX), y: y + (e.clientY - pointerY) })
+    const { pointerX, pointerY, right, y } = dragOrigin.current
+    // moving right (positive dx) should DECREASE distance-from-right
+    setPos({
+      right: right - (e.clientX - pointerX),
+      y: y + (e.clientY - pointerY),
+    })
   }
 
   const handleDragEnd = () => {
@@ -66,7 +70,7 @@ export function GitHubWidget() {
   return (
     <div
       className="absolute z-0 flex w-80 cursor-grab flex-col border-2 border-black bg-white active:cursor-grabbing dark:border-neutral-700 dark:bg-neutral-900"
-      style={{ left: pos.x, top: pos.y }}
+      style={{ right: pos.right, top: pos.y }}
       onPointerDown={handleDragStart}
       onPointerMove={handleDragMove}
       onPointerUp={handleDragEnd}

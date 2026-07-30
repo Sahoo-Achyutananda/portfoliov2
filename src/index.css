@@ -2,6 +2,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import '@hackernoon/pixel-icon-library/fonts/iconfont.css';
+
 
 @custom-variant dark (&:is(.dark *));
 
@@ -166,5 +168,14 @@
     background: var(--window-accent);
     border: 2px solid transparent;
     background-clip: content-box;
+  }
+}
+
+@keyframes boot-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
   }
 }

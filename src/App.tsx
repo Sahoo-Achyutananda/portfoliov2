@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Dock } from './components/Dock'
 import { DesktopIcons } from './components/DesktopIcons'
 import { AboutWindow } from './components/AboutWindow'
@@ -6,18 +6,21 @@ import { ChatWindow } from './components/ChatWindow'
 import { ProjectsWindow } from './components/ProjectsWindow'
 import { ExperienceWindow } from './components/ExperienceWindow'
 import { GalleryWindow } from './components/GalleryWindow'
+import { ResumeWindow } from './components/ResumeWindow'
+import { BootScreen } from './components/BootScreen'
+import { MobileChatView } from './components/MobileChatView'
 import { LeetCodeWidget } from './components/LeetCodeWidget'
 import { GitHubWidget } from './components/GitHubWidget'
 import { useWindows } from './hooks/useWindows'
 import { useChatSession } from './hooks/useChatSession'
 import { useTheme } from './hooks/useTheme'
 import { useFullscreen } from './hooks/useFullscreen'
+import { useIsMobile } from './hooks/useIsMobile'
 import { awards } from './data/awards'
 import { certificates } from './data/certificates'
 import { paintings } from './data/paintings'
 
 const ABOUT_WINDOW_SIZE = { width: 640, height: 420 }
-const CHAT_WINDOW_WIDTH_RATIO = 0.35
 
 function getCenteredPosition() {
   return {
@@ -28,22 +31,43 @@ function getCenteredPosition() {
 
 function getRightSpacePosition() {
   return {
-    x: Math.max(0, window.innerWidth * (1 - CHAT_WINDOW_WIDTH_RATIO) - 15),
-    y: 55,
+    x: 10,
+    y: 60,
   }
 }
 
 function App() {
   const { windows, openWindow, closeWindow, focusWindow, moveWindow, toggleMaximize } =
     useWindows()
-  const { messages, sendMessage, isSending } = useChatSession()
+  const { messages, sendMessage, addCardMessage, isSending } = useChatSession()
   const { theme, toggleTheme } = useTheme()
   const { isFullscreen, toggleFullscreen } = useFullscreen()
+  const isMobile = useIsMobile()
+  const [isBooting, setIsBooting] = useState(true)
 
   useEffect(() => {
     openWindow('chat', getRightSpacePosition())
     openWindow('about', getCenteredPosition())
   }, [openWindow])
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsBooting(false), 1500)
+    return () => clearTimeout(timer)
+  }, [])
+
+  if (isMobile) {
+    return (
+      <>
+        <MobileChatView
+          messages={messages}
+          isSending={isSending}
+          onSend={sendMessage}
+          onAddCardMessage={addCardMessage}
+        />
+        {isBooting && <BootScreen />}
+      </>
+    )
+  }
 
   return (
     <div className="relative flex min-h-screen flex-col gap-6 bg-white p-6 pb-24 dark:bg-neutral-950">
@@ -87,12 +111,15 @@ function App() {
           )
         if (win.type === 'projects') return <ProjectsWindow key={win.id} {...shared} />
         if (win.type === 'experience') return <ExperienceWindow key={win.id} {...shared} />
+        if (win.type === 'resume') return <ResumeWindow key={win.id} {...shared} />
         if (win.type === 'certificates')
           return <GalleryWindow key={win.id} title="Certificates" items={certificates} {...shared} />
         if (win.type === 'paintings')
           return <GalleryWindow key={win.id} title="Paintings" items={paintings} {...shared} />
         return <GalleryWindow key={win.id} title="Awards" items={awards} {...shared} />
       })}
+
+      {isBooting && <BootScreen />}
     </div>
   )
 }

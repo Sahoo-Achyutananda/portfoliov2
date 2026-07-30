@@ -1,0 +1,37 @@
+import { projects } from '../data/projects'
+import { experience } from '../data/experience'
+import { awards } from '../data/awards'
+import { certificates } from '../data/certificates'
+import type { ChatCard } from '../types/chat'
+
+export function projectsToCards(): ChatCard[] {
+  return projects.map((p) => {
+    const link = p.github || p.demo || undefined
+    return {
+      title: p.title,
+      subtitle: p.tech,
+      description: p.description,
+      link,
+      linkLabel: link ? (link === p.github ? 'GitHub' : 'Live Demo') : undefined,
+      image: p.thumbnail || undefined,
+    }
+  })
+}
+
+export function experienceToCards(): ChatCard[] {
+  return experience.flatMap((group) =>
+    group.entries.map((entry) => ({
+      title: entry.title,
+      subtitle: entry.duration + (entry.location ? ` · ${entry.location}` : ''),
+      description: entry.highlights.join(' · '),
+    })),
+  )
+}
+
+export function awardsToCards(): ChatCard[] {
+  return awards.map((a) => ({ title: a.title, description: a.description }))
+}
+
+export function certificatesToCards(): ChatCard[] {
+  return certificates.map((c) => ({ title: c.title, image: c.src }))
+}

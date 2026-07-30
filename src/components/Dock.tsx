@@ -69,7 +69,6 @@ export function Dock({
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 border-t-4 bg-neutral-100 px-6 py-2.5 dark:bg-neutral-900">
       <div className="flex items-end gap-3">
-        <DockIcon label=" " icon={User} onClick={onOpenAbout} />
         <DockIcon label=" " icon={MessageCircle} onClick={onOpenChat} />
       </div>
 
@@ -92,6 +91,7 @@ export function Dock({
           icon={isFullscreen ? Minimize : Maximize}
           onClick={onToggleFullscreen}
         />
+        <DockIcon label=" " icon={User} onClick={onOpenAbout} />
       </div>
     </div>
   )

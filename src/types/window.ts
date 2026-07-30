@@ -6,6 +6,7 @@ export type AppWindowType =
   | 'awards'
   | 'certificates'
   | 'paintings'
+  | 'resume'
 
 export interface WindowInstance {
   id: string
