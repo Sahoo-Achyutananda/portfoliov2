@@ -7,9 +7,12 @@ export interface ChatCard {
   image?: string
 }
 
+export type ChatWidget = 'leetcode' | 'github'
+
 export interface ChatMessage {
   id: string
   role: 'user' | 'assistant'
   content: string
   cards?: ChatCard[]
+  widget?: ChatWidget
 }

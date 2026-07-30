@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { ChatCardCarousel } from './ChatCardCarousel'
+import { LeetCodeStatsCard } from './LeetCodeStatsCard'
+import { GitHubStatsCard } from './GitHubStatsCard'
 import { useTypewriter } from '../hooks/useTypewriter'
 import type { ChatMessage } from '../types/chat'
 
@@ -67,6 +69,16 @@ export function ChatConversation({
               </div>
             </div>
             {m.cards && m.cards.length > 0 && <ChatCardCarousel cards={m.cards} />}
+            {m.widget === 'leetcode' && (
+              <div className="mt-2">
+                <LeetCodeStatsCard />
+              </div>
+            )}
+            {m.widget === 'github' && (
+              <div className="mt-2">
+                <GitHubStatsCard />
+              </div>
+            )}
           </div>
         ))}
         {isSending && (

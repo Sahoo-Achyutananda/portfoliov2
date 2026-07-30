@@ -25,7 +25,7 @@ export function ChatCardCarousel({ cards }: ChatCardCarouselProps) {
 
       <div className="min-w-0 flex-1 border-2 border-black bg-white p-3 dark:border-neutral-700 dark:bg-neutral-900">
         {card.image && (
-          <div className="mb-2 flex h-24 w-full items-center justify-center overflow-hidden border-2 border-black bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800">
+          <div className="mb-2 flex h-64 w-full items-center justify-center overflow-hidden border-2 border-black bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800">
             <img
               src={card.image}
               alt={card.title}

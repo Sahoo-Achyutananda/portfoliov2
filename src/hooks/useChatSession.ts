@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { ChatCard, ChatMessage } from '../types/chat'
+import type { ChatCard, ChatMessage, ChatWidget } from '../types/chat'
 import { sendChatMessage } from '../lib/api'
 
 const STORAGE_KEY = 'portfolio-chat-messages'
@@ -48,5 +48,13 @@ export function useChatSession() {
     ])
   }, [])
 
-  return { messages, sendMessage, addCardMessage, isSending }
+  const addWidgetMessage = useCallback((userLabel: string, reply: string, widget: ChatWidget) => {
+    setMessages((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), role: 'user', content: userLabel },
+      { id: crypto.randomUUID(), role: 'assistant', content: reply, widget },
+    ])
+  }, [])
+
+  return { messages, sendMessage, addCardMessage, addWidgetMessage, isSending }
 }

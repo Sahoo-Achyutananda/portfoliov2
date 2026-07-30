@@ -39,7 +39,7 @@ function getRightSpacePosition() {
 function App() {
   const { windows, openWindow, closeWindow, focusWindow, moveWindow, toggleMaximize } =
     useWindows()
-  const { messages, sendMessage, addCardMessage, isSending } = useChatSession()
+  const { messages, sendMessage, addCardMessage, addWidgetMessage, isSending } = useChatSession()
   const { theme, toggleTheme } = useTheme()
   const { isFullscreen, toggleFullscreen } = useFullscreen()
   const isMobile = useIsMobile()
@@ -63,6 +63,7 @@ function App() {
           isSending={isSending}
           onSend={sendMessage}
           onAddCardMessage={addCardMessage}
+          onAddWidgetMessage={addWidgetMessage}
         />
         {isBooting && <BootScreen />}
       </>
