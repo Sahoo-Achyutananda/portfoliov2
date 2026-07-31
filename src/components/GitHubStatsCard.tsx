@@ -1,4 +1,4 @@
-import { GitHubPixelIcon } from './icons/pixelIcons'
+import { GitHubPixelIcon, RefreshPixelIcon } from './icons/pixelIcons'
 import { useGitHubStats } from '../hooks/useGitHubStats'
 import { Heatmap } from './Heatmap'
 import { pinnedRepos, type PinnedRepo } from '../data/pinnedRepos'
@@ -34,7 +34,7 @@ interface GitHubStatsCardProps {
 }
 
 export function GitHubStatsCard({ layout = 'stacked' }: GitHubStatsCardProps) {
-  const { stats, isLoading, error } = useGitHubStats()
+  const { stats, isLoading, error, refresh } = useGitHubStats()
   const isWide = layout === 'wide'
 
   const reposSection = (
@@ -54,9 +54,19 @@ export function GitHubStatsCard({ layout = 'stacked' }: GitHubStatsCardProps) {
 
   return (
     <div className="flex w-full flex-col border-2 border-black bg-white dark:border-neutral-700 dark:bg-neutral-900">
-      <div className="flex items-center justify-center gap-2 border-b-2 border-black py-2.5 dark:border-neutral-700 dark:text-neutral-100">
+      <div className="relative flex items-center justify-center gap-2 border-b-2 border-black py-2.5 dark:border-neutral-700 dark:text-neutral-100">
         <GitHubPixelIcon size={16} />
         <span className="font-display text-xs">GitHub</span>
+        <button
+          type="button"
+          onClick={refresh}
+          disabled={isLoading}
+          aria-label="Reload GitHub stats"
+          title="Reload"
+          className="absolute right-2.5 flex h-6 w-6 items-center justify-center text-neutral-500 hover:text-neutral-900 disabled:opacity-40 dark:text-neutral-500 dark:hover:text-neutral-100"
+        >
+          <RefreshPixelIcon size={13} className={isLoading ? 'animate-spin' : ''} />
+        </button>
       </div>
 
       <div className={isWide ? 'flex gap-4 p-4' : 'flex flex-col gap-4 p-4'}>

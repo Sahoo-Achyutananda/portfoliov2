@@ -15,6 +15,7 @@ interface ChatConversationProps {
   onSend: (text: string) => void
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
+  onAddTextMessage: (userLabel: string, reply: string) => void
   quickActions?: ReactNode
 }
 
@@ -34,6 +35,7 @@ export function ChatConversation({
   onSend,
   onAddCardMessage,
   onAddWidgetMessage,
+  onAddTextMessage,
   quickActions,
 }: ChatConversationProps) {
   const [value, setValue] = useState('')
@@ -56,6 +58,8 @@ export function ChatConversation({
       onAddCardMessage(action.label, action.reply, action.getCards())
     } else if (action?.type === 'widget') {
       onAddWidgetMessage(action.label, action.reply, action.widget)
+    } else if (action?.type === 'text') {
+      onAddTextMessage(action.label, action.reply)
     } else {
       onSend(trimmed)
     }
@@ -72,14 +76,18 @@ export function ChatConversation({
             <p className="mt-6 px-4 text-center text-sm text-neutral-400 dark:text-neutral-500">
               Those buttons up top? Basically my skill bar — tap{' '}
               <span className="font-medium text-neutral-500 dark:text-neutral-400">/paintings</span>{' '}
-              to see the paintings I've made, or any of the others. Or just type a question below.
+              to see the paintings I've made, or any of the others. Type{' '}
+              <span className="font-medium text-neutral-500 dark:text-neutral-400">/help</span> for
+              the full list, or just ask a question below.
             </p>
           ) : (
             <p className="mt-6 px-4 text-center text-sm text-neutral-400 dark:text-neutral-500">
               Ask a question, or type a command like{' '}
               <span className="font-medium text-neutral-500 dark:text-neutral-400">/projects</span> or{' '}
-              <span className="font-medium text-neutral-500 dark:text-neutral-400">/resume</span> to
-              get started.
+              <span className="font-medium text-neutral-500 dark:text-neutral-400">/resume</span>.
+              Type{' '}
+              <span className="font-medium text-neutral-500 dark:text-neutral-400">/help</span> to
+              see all of them.
             </p>
           ))}
         {messages.map((m) => (

@@ -56,5 +56,13 @@ export function useChatSession() {
     ])
   }, [])
 
-  return { messages, sendMessage, addCardMessage, addWidgetMessage, isSending }
+  const addTextMessage = useCallback((userLabel: string, reply: string) => {
+    setMessages((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), role: 'user', content: userLabel },
+      { id: crypto.randomUUID(), role: 'assistant', content: reply },
+    ])
+  }, [])
+
+  return { messages, sendMessage, addCardMessage, addWidgetMessage, addTextMessage, isSending }
 }

@@ -11,6 +11,7 @@ interface ChatPanelProps {
   onSend: (text: string) => void
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
+  onAddTextMessage: (userLabel: string, reply: string) => void
 }
 
 export function ChatPanel({
@@ -21,6 +22,7 @@ export function ChatPanel({
   onSend,
   onAddCardMessage,
   onAddWidgetMessage,
+  onAddTextMessage,
 }: ChatPanelProps) {
   useEffect(() => {
     if (!open) return
@@ -59,6 +61,7 @@ export function ChatPanel({
             onSend={onSend}
             onAddCardMessage={onAddCardMessage}
             onAddWidgetMessage={onAddWidgetMessage}
+            onAddTextMessage={onAddTextMessage}
           />
         </div>
       </div>

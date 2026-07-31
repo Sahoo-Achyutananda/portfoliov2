@@ -33,7 +33,8 @@ function getCenteredPosition() {
 function App() {
   const { windows, openWindow, closeWindow, focusWindow, moveWindow, toggleMaximize } =
     useWindows()
-  const { messages, sendMessage, addCardMessage, addWidgetMessage, isSending } = useChatSession()
+  const { messages, sendMessage, addCardMessage, addWidgetMessage, addTextMessage, isSending } =
+    useChatSession()
   const { theme, toggleTheme } = useTheme()
   const { isFullscreen, toggleFullscreen } = useFullscreen()
   const isMobile = useIsMobile()
@@ -56,6 +57,7 @@ function App() {
           onSend={sendMessage}
           onAddCardMessage={addCardMessage}
           onAddWidgetMessage={addWidgetMessage}
+          onAddTextMessage={addTextMessage}
           onOpenAbout={() => setIsAboutOpen(true)}
           theme={theme}
           onToggleTheme={toggleTheme}
@@ -96,6 +98,7 @@ function App() {
         onSend={sendMessage}
         onAddCardMessage={addCardMessage}
         onAddWidgetMessage={addWidgetMessage}
+        onAddTextMessage={addTextMessage}
       />
 
       {windows.map((win) => {
