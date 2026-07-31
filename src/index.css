@@ -64,6 +64,17 @@
 }
 
 :root {
+  /* VS Code Light+-style IDE chrome */
+  --ide-activitybar-bg: #ececec;
+  --ide-sidebar-bg: #f3f3f3;
+  --ide-editor-bg: #ffffff;
+  --ide-titlebar-bg: #ececec;
+  --ide-border: #e0e0e0;
+  --ide-tab-active-bg: #ffffff;
+  --ide-tab-inactive-bg: #ececec;
+  --ide-text: #1e1e1e;
+  --ide-text-muted: #6b6b6b;
+
   --window-accent: #7a26f0;
   --window-accent-foreground: #fff;
   --background: oklch(1,0,0);
@@ -101,6 +112,17 @@
 }
 
 .dark {
+  /* VS Code Dark+-style IDE chrome */
+  --ide-activitybar-bg: #333333;
+  --ide-sidebar-bg: #252526;
+  --ide-editor-bg: #1e1e1e;
+  --ide-titlebar-bg: #2d2d2d;
+  --ide-border: #3c3c3c;
+  --ide-tab-active-bg: #1e1e1e;
+  --ide-tab-inactive-bg: #2d2d2d;
+  --ide-text: #cccccc;
+  --ide-text-muted: #969696;
+
   --window-accent: #7a26f0;
   --window-accent-foreground: #fff;
   --background: oklch(0.145 0 0);

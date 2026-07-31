@@ -92,6 +92,21 @@ export const HELP_ACTION: TextQuickAction = {
   ].join('\n'),
 }
 
+export interface QuickActionSummary {
+  label: string
+  description: string
+}
+
+/** Full command list for UI surfaces that need to list/filter them (e.g. the
+ * VS Code-style command-palette autocomplete), without exposing each action's
+ * card/widget payload. */
+export function listQuickActions(): QuickActionSummary[] {
+  return [
+    ...ALL_ACTIONS.map((a) => ({ label: a.label, description: a.description })),
+    { label: HELP_ACTION.label, description: 'show this list again' },
+  ]
+}
+
 /** Matches typed input against the same commands the quick-action buttons use, so
  * typing "/leetcode" behaves identically to clicking the "/leetcode" button instead
  * of falling through to the AI backend (which has no way to trigger the live widgets

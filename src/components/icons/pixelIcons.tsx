@@ -39,3 +39,23 @@ export const LinkedInPixelIcon = createPixelIcon('hn-linkedin')
 export const InstagramPixelIcon = createPixelIcon('hn-instagram')
 export const FacebookPixelIcon = createPixelIcon('hn-facebook-round')
 export const RefreshPixelIcon = createPixelIcon('hn-refresh-solid')
+export const ExplorerPixelIcon = createPixelIcon('hn-folder-open-solid')
+export const SearchPixelIcon = createPixelIcon('hn-search-solid')
+export const SourceControlPixelIcon = createPixelIcon('hn-branch-solid')
+export const ChevronRightPixelIcon = createPixelIcon('hn-angle-right-solid')
+export const ChevronDownPixelIcon = createPixelIcon('hn-angle-down-solid')
+
+/** No "terminal" glyph exists in the installed icon font - this is the one
+ * intentional exception to the createPixelIcon pattern, a plain text glyph
+ * sized/styled like the other icon components instead of new art. */
+export function TerminalPixelIcon({ size = 18, className = '' }: PixelIconProps) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-block font-sans leading-none ${className}`}
+      style={{ fontSize: size }}
+    >
+      &gt;_
+    </span>
+  )
+}

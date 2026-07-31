@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Send } from 'lucide-react';
@@ -6,8 +6,11 @@ import { ChatCardCarousel } from './ChatCardCarousel'
 import { LeetCodeStatsCard } from './LeetCodeStatsCard'
 import { GitHubStatsCard } from './GitHubStatsCard'
 import { useTypewriter } from '../hooks/useTypewriter'
-import { matchQuickAction } from '../lib/chatCommands'
+import { dispatchChatInput } from '../lib/dispatchChatInput'
+import { listQuickActions } from '../lib/chatCommands'
 import type { ChatCard, ChatMessage, ChatWidget } from '../types/chat'
+
+const ALL_COMMANDS = listQuickActions()
 
 interface ChatConversationProps {
   messages: ChatMessage[]
@@ -16,7 +19,6 @@ interface ChatConversationProps {
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   onAddTextMessage: (userLabel: string, reply: string) => void
-  quickActions?: ReactNode
 }
 
 const EXAMPLE_PROMPTS = [
@@ -36,10 +38,10 @@ export function ChatConversation({
   onAddCardMessage,
   onAddWidgetMessage,
   onAddTextMessage,
-  quickActions,
 }: ChatConversationProps) {
   const [value, setValue] = useState('')
   const [isFocused, setIsFocused] = useState(false)
+  const [highlightedIndex, setHighlightedIndex] = useState(0)
   const listRef = useRef<HTMLDivElement>(null)
   const typedPlaceholder = useTypewriter(EXAMPLE_PROMPTS)
   const typedLoadingText = useTypewriter(EXAMPLE_LOADING_TEXT)
@@ -48,48 +50,51 @@ export function ChatConversation({
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight })
   }, [messages, isSending])
 
+  const matches = useMemo(() => {
+    if (!value.startsWith('/')) return []
+    const query = value.slice(1).toLowerCase()
+    return ALL_COMMANDS.filter((a) => a.label.slice(1).toLowerCase().startsWith(query))
+  }, [value])
+
+  const isAutocompleteOpen = isFocused && matches.length > 0
+
+  const pick = (label: string) => {
+    setValue(`${label} `)
+    setHighlightedIndex(0)
+  }
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (!isAutocompleteOpen) return
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      setHighlightedIndex((i) => (i + 1) % matches.length)
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      setHighlightedIndex((i) => (i - 1 + matches.length) % matches.length)
+    } else if (e.key === 'Enter' || e.key === 'Tab') {
+      e.preventDefault()
+      pick(matches[highlightedIndex].label)
+    } else if (e.key === 'Escape') {
+      setIsFocused(false)
+    }
+  }
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    const trimmed = value.trim()
-    if (!trimmed) return
-
-    const action = matchQuickAction(trimmed)
-    if (action?.type === 'card') {
-      onAddCardMessage(action.label, action.reply, action.getCards())
-    } else if (action?.type === 'widget') {
-      onAddWidgetMessage(action.label, action.reply, action.widget)
-    } else if (action?.type === 'text') {
-      onAddTextMessage(action.label, action.reply)
-    } else {
-      onSend(trimmed)
-    }
+    dispatchChatInput(value, { onSend, onAddCardMessage, onAddWidgetMessage, onAddTextMessage })
     setValue('')
   }
 
   return (
     <div className="flex h-full flex-col">
-      {quickActions}
-
       <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
-        {messages.length === 0 &&
-          (quickActions ? (
-            <p className="mt-6 px-4 text-center text-sm text-neutral-400 dark:text-neutral-500">
-              Those buttons up top? Basically my skill bar — tap{' '}
-              <span className="font-medium text-neutral-500 dark:text-neutral-400">/paintings</span>{' '}
-              to see the paintings I've made, or any of the others. Type{' '}
-              <span className="font-medium text-neutral-500 dark:text-neutral-400">/help</span> for
-              the full list, or just ask a question below.
-            </p>
-          ) : (
-            <p className="mt-6 px-4 text-center text-sm text-neutral-400 dark:text-neutral-500">
-              Ask a question, or type a command like{' '}
-              <span className="font-medium text-neutral-500 dark:text-neutral-400">/projects</span> or{' '}
-              <span className="font-medium text-neutral-500 dark:text-neutral-400">/resume</span>.
-              Type{' '}
-              <span className="font-medium text-neutral-500 dark:text-neutral-400">/help</span> to
-              see all of them.
-            </p>
-          ))}
+        {messages.length === 0 && (
+          <p className="mt-6 px-4 text-center text-sm text-neutral-400 dark:text-neutral-500">
+            Ask a question, or type{' '}
+            <span className="font-medium text-neutral-500 dark:text-neutral-400">/</span> to see
+            available commands.
+          </p>
+        )}
         {messages.map((m) => (
           <div key={m.id} className="flex flex-col">
             <div className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
@@ -133,12 +138,42 @@ export function ChatConversation({
 
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 border-t-2 border-black p-3 dark:border-neutral-700"
+        className="relative flex items-center gap-2 border-t-2 border-black p-3 dark:border-neutral-700"
       >
+        {isAutocompleteOpen && (
+          <ul className="absolute bottom-full left-3 right-3 mb-1 max-h-64 overflow-y-auto border-2 border-black bg-white shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
+            {matches.map((action, index) => (
+              <li key={action.label}>
+                <button
+                  type="button"
+                  onMouseEnter={() => setHighlightedIndex(index)}
+                  onMouseDown={(e) => {
+                    e.preventDefault()
+                    pick(action.label)
+                  }}
+                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm ${
+                    index === highlightedIndex
+                      ? 'bg-[var(--window-accent)]/25'
+                      : 'hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                  }`}
+                >
+                  <span className="font-medium text-neutral-800 dark:text-neutral-200">{action.label}</span>
+                  <span className="truncate text-xs text-neutral-500 dark:text-neutral-400">
+                    {action.description}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
         <input
           type="text"
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(e) => {
+            setValue(e.target.value)
+            setHighlightedIndex(0)
+          }}
+          onKeyDown={handleKeyDown}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder={isFocused ? 'Type a message...' : `${typedPlaceholder}|`}
