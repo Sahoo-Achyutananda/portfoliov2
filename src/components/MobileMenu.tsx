@@ -64,7 +64,7 @@ export function MobileMenu({
       <div className="fixed inset-0 z-40 animate-in fade-in bg-black/30" onClick={onClose} />
       <div className="fixed inset-y-0 left-0 z-50 flex w-[85vw] max-w-xs animate-in fade-in slide-in-from-left flex-col overflow-hidden border-r-2 border-black bg-white dark:border-neutral-700 dark:bg-neutral-900">
         <div className="flex shrink-0 items-center justify-between border-b-2 border-black px-4 py-2.5 dark:border-neutral-700">
-          <span className="font-display text-xs text-neutral-800 dark:text-neutral-100">Menu</span>
+          <span className="font-display text-sm text-neutral-800 dark:text-neutral-100">Menu</span>
           <button
             type="button"
             onClick={onClose}
@@ -78,10 +78,10 @@ export function MobileMenu({
         <div className="flex flex-1 flex-col gap-0.5 overflow-y-auto p-2">
           {COMMANDS.map((action) => (
             <button key={action.label} type="button" onClick={() => pick(action.label)} className={`${ROW_CLASS} flex-col items-start gap-0.5`}>
-              <span className="text-[13px] font-medium text-neutral-800 dark:text-neutral-200">
+              <span className="text-[14px] font-medium text-neutral-800 dark:text-neutral-200">
                 {action.label}
               </span>
-              <span className="text-[12px] text-neutral-500 dark:text-neutral-400">{action.description}</span>
+              <span className="text-[14px] text-neutral-500 dark:text-neutral-400">{action.description}</span>
             </button>
           ))}
         </div>

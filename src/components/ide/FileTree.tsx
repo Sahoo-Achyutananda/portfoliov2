@@ -62,7 +62,7 @@ function TreeNodes({ nodes, path, depth, expanded, onToggle, activeTabId, onOpen
                 type="button"
                 onClick={() => onToggle(nodePath)}
                 style={{ paddingLeft: 8 + depth * 14 }}
-                className="flex w-full items-center gap-1.5 py-1.5 pr-2 text-left font-display text-[10px] text-[var(--ide-text)] hover:bg-black/5 dark:hover:bg-white/5"
+                className="flex w-full items-center gap-1.5 py-1.5 pr-2 text-left font-display text-[11px] text-[var(--ide-text)] hover:bg-black/5 dark:hover:bg-white/5"
               >
                 {isOpen ? <ChevronDownPixelIcon size={11} /> : <ChevronRightPixelIcon size={11} />}
                 <FolderPixelIcon size={13} />
