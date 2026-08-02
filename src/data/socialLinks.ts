@@ -17,7 +17,7 @@ export interface SocialLink {
 export const socialLinks: SocialLink[] = [
   {
     label: 'GeeksforGeeks',
-    href: 'https://www.geeksforgeeks.org/user/achu23022002/',
+    href: 'https://www.geeksforgeeks.org/profile/achyutananda_sahoo',
     icon: SiGeeksforgeeks,
   },
   {
@@ -32,7 +32,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: 'Instagram',
-    href: 'https://www.instagram.com/YOUR_INSTAGRAM_HANDLE/',
+    href: 'https://www.instagram.com/achyutananda_sahoo/',
     icon: InstagramPixelIcon,
   },
   {
@@ -47,7 +47,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: 'Gmail',
-    href: 'mailto:your.email@gmail.com',
+    href: 'mailto:sahoo.official.work@gmail.com',
     icon: EnvelopePixelIcon,
   },
 ]

@@ -19,8 +19,8 @@ export const experience: ExperienceCategory[] = [
         duration: 'May 2026 – Jul 2026',
         location: 'Hyderabad, India',
         highlights: [
-          'Built an autonomous Agentic AI system (Google ADK, LangChain, LangGraph) to digitize a manual banking inquiry workflow',
-          'Reduced turnaround time from 2–8 hours to 20 minutes',
+          'Built an autonomous generative AI system to digitize a manual banking inquiry workflow',
+          'Reduced turnaround time from 2+ hours to 20 minutes, optimized existing workflows by reducing total token consumption per LLM call and updating system architecture',
         ],
       },
       {

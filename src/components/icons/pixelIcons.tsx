@@ -44,6 +44,7 @@ export const SearchPixelIcon = createPixelIcon('hn-search-solid')
 export const SourceControlPixelIcon = createPixelIcon('hn-branch-solid')
 export const ChevronRightPixelIcon = createPixelIcon('hn-angle-right-solid')
 export const ChevronDownPixelIcon = createPixelIcon('hn-angle-down-solid')
+export const MenuPixelIcon = createPixelIcon('hn-bars-solid')
 
 /** No "terminal" glyph exists in the installed icon font - this is the one
  * intentional exception to the createPixelIcon pattern, a plain text glyph

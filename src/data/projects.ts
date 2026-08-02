@@ -12,13 +12,13 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: 'mygit - Git Implementation from Scratch with RAG',
+    title: 'mygit',
     major: true,
     association: false,
     description:
-      "Implementing Git's core object model (blob/tree/commit) with SHA-1 content-addressed storage and zlib compression, including a staging area, refs, and 7 core commands. Building push/pull/clone over a custom JSON/HTTP protocol with compare-and-swap for non-fast-forward rejection. Planning a RAG pipeline to embed code blobs on push and answer natural-language codebase questions via pgvector similarity search and GPT-4o synthesis.",
-    tech: 'TypeScript, Node.js, PostgreSQL, pgvector, OpenAI API',
-    special: ['Ongoing', 'RAG Pipeline'],
+      "Implementing Git's core object model (blob/tree/commit) with SHA-1 content-addressed storage and zlib compression, including a staging area, refs, and 7 core commands. Building push/pull/clone over a custom JSON/HTTP protocol with compare-and-swap for non-fast-forward rejection. Also implemented diff (using Myers' diff algorithm) and merge (3-way merge algorithm).",
+    tech: 'TypeScript, Node.js, PostgreSQL',
+    special: ['Ongoing', 'Diff & Merge'],
     github: 'https://github.com/Sahoo-Achyutananda/mygit',
     demo: false,
     thumbnail: false,
@@ -31,6 +31,17 @@ export const projects: Project[] = [
       'A content-based recommender over 6,865 Indian recipes using sentence-transformer embeddings (all-MiniLM-L6-v2) and FAISS-accelerated cosine similarity search. A hybrid semantic + keyword scoring formula fixes ingredient-dilution issues; FAISS reduced query latency from 18ms to under 1ms. Shipped as a multi-page Streamlit app with live parameter tuning, favourites, and explainable recommendations.',
     tech: 'Python, Sentence-Transformers, FAISS, Streamlit',
     special: ['6,865 Recipes', 'Explainable Recs'],
+    github: false,
+    demo: false,
+    thumbnail: false,
+  },
+  {
+    title: 'P2P File Transfer System',
+    major: false,
+    association: false,
+    description: "A BitTorrent-style peer-to-peer file sharing system with a central tracker for coordination and direct peer-to-peer piece transfer. Supports multi-tracker fault tolerance via Primary-Secondary replication with automatic failover, SHA1-verified chunked file transfer, and concurrent downloads via a custom thread pool. Built with raw POSIX sockets and pthreads for full control over the networking and concurrency layers.",
+    tech: 'C++, STL',
+    special: false,
     github: false,
     demo: false,
     thumbnail: false,
@@ -70,18 +81,6 @@ export const projects: Project[] = [
     github: 'https://github.com/yourusername/snake-game-cpp',
     demo: false,
     thumbnail: '/projects/snake.png',
-  },
-  {
-    title: '2 Colors',
-    major: false,
-    association: false,
-    description:
-      "Tired of #000000 and #FFFFFF? Spice up your digital life with 2 random colors, every refresh gives you a brand new shade of 'what color even is this?'. Also shows the Hex and RGB values and allows you to copy colors to clipboard, regret your choices, and start over. Linear, Conic and Radial gradients based off of the two colors are also simultaneously shown. Built with basic frontend tech and zero backend drama. Known bug: sometimes creates colors your eyes aren't biologically prepared for.",
-    tech: 'HTML, CSS, JavaScript',
-    special: ['Gradient Selection', 'RGB Slider'],
-    github: 'https://github.com/Sahoo-Achyutananda/2_Colors',
-    demo: 'https://sahoo-achyutananda.github.io/2_Colors/',
-    thumbnail: '/projects/2colors.png',
   },
   {
     title: 'Detection of Customer Churn in the Banking Sector',

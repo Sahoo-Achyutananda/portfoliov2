@@ -22,5 +22,5 @@ export const profile = {
     'Technology Program Intern at Wells Fargo International, Hyderabad (May 2026 – Jul 2026)',
   honors: 'CGPA 9.44/10, 1st rank (2nd–4th yr), Best Outgoing Student 2024 · GATE CS 2025 AIR 1814',
   summary:
-    'Software engineer pursuing an M.Tech in CSIS at IIIT-Hyderabad (GATE CS 2025 AIR 1814). Most recently built an autonomous agentic AI system at Wells Fargo using Google ADK, LangChain, and LangGraph to digitize a manual banking workflow, cutting turnaround time from hours to minutes. Also works across ML (FAISS, sentence-transformers), backend (Python, TypeScript, PostgreSQL), and occasionally freelances as a graphic designer.',
+    'Software engineer pursuing an M.Tech in CSIS at IIIT-Hyderabad (GATE CS 2025 AIR 1814). Most recently built a generative AI system at Wells Fargo to digitize a manual banking workflow, cutting turnaround time from hours to minutes. Also works across ML (FAISS, sentence-transformers), backend (Python, TypeScript, PostgreSQL), and occasionally freelances as a graphic designer.',
 }
