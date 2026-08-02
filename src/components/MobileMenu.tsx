@@ -101,7 +101,7 @@ export function MobileMenu({
             ) : (
               <MoonPixelIcon size={14} className="text-neutral-500 dark:text-neutral-400" />
             )}
-            <span className="text-[14px] font-medium text-neutral-800 dark:text-neutral-200">
+            <span className="text-[16px] font-medium text-neutral-800 dark:text-neutral-200">
               {theme === 'dark' ? 'Light mode' : 'Dark mode'}
             </span>
           </button>
@@ -111,7 +111,7 @@ export function MobileMenu({
             ) : (
               <ExpandPixelIcon size={14} className="text-neutral-500 dark:text-neutral-400" />
             )}
-            <span className="text-[14px] font-medium text-neutral-800 dark:text-neutral-200">
+            <span className="text-[16px] font-medium text-neutral-800 dark:text-neutral-200">
               {isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             </span>
           </button>
@@ -124,7 +124,7 @@ export function MobileMenu({
             className={ROW_CLASS}
           >
             <UserPixelIcon size={14} className="text-neutral-500 dark:text-neutral-400" />
-            <span className="text-[14px] font-medium text-neutral-800 dark:text-neutral-200">About Me</span>
+            <span className="text-[16px] font-medium text-neutral-800 dark:text-neutral-200">About Me</span>
           </button>
         </div>
       </div>
