@@ -8,6 +8,7 @@ interface WelcomeTabProps {
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   onAddTextMessage: (userLabel: string, reply: string) => void
+  onSendDirectMessage: (text: string) => void
   onOpenChatPanel: () => void
 }
 
@@ -16,6 +17,7 @@ export function WelcomeTab({
   onAddCardMessage,
   onAddWidgetMessage,
   onAddTextMessage,
+  onSendDirectMessage,
   onOpenChatPanel,
 }: WelcomeTabProps) {
   return (
@@ -51,6 +53,7 @@ export function WelcomeTab({
           onAddCardMessage={onAddCardMessage}
           onAddWidgetMessage={onAddWidgetMessage}
           onAddTextMessage={onAddTextMessage}
+          onSendDirectMessage={onSendDirectMessage}
           onSubmitted={onOpenChatPanel}
         />
       </div>

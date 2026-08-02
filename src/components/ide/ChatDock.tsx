@@ -12,6 +12,7 @@ interface ChatDockProps {
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   onAddTextMessage: (userLabel: string, reply: string) => void
+  onSendDirectMessage: (text: string) => void
 }
 
 const DEFAULT_WIDTH = 360
@@ -27,6 +28,7 @@ export function ChatDock({
   onAddCardMessage,
   onAddWidgetMessage,
   onAddTextMessage,
+  onSendDirectMessage,
 }: ChatDockProps) {
   const [width, setWidth] = useState(DEFAULT_WIDTH)
   const dragOrigin = useRef<{ pointerX: number; width: number } | null>(null)
@@ -81,6 +83,7 @@ export function ChatDock({
             onAddCardMessage={onAddCardMessage}
             onAddWidgetMessage={onAddWidgetMessage}
             onAddTextMessage={onAddTextMessage}
+            onSendDirectMessage={onSendDirectMessage}
           />
         </div>
       </div>

@@ -19,6 +19,7 @@ interface ChatConversationProps {
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   onAddTextMessage: (userLabel: string, reply: string) => void
+  onSendDirectMessage: (text: string) => void
 }
 
 const EXAMPLE_PROMPTS = [
@@ -38,6 +39,7 @@ export function ChatConversation({
   onAddCardMessage,
   onAddWidgetMessage,
   onAddTextMessage,
+  onSendDirectMessage,
 }: ChatConversationProps) {
   const [value, setValue] = useState('')
   const [isFocused, setIsFocused] = useState(false)
@@ -81,7 +83,13 @@ export function ChatConversation({
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    dispatchChatInput(value, { onSend, onAddCardMessage, onAddWidgetMessage, onAddTextMessage })
+    dispatchChatInput(value, {
+      onSend,
+      onAddCardMessage,
+      onAddWidgetMessage,
+      onAddTextMessage,
+      onSendDirectMessage,
+    })
     setValue('')
   }
 

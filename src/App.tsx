@@ -9,8 +9,15 @@ import { useFullscreen } from './hooks/useFullscreen'
 import { useIsMobile } from './hooks/useIsMobile'
 
 function App() {
-  const { messages, sendMessage, addCardMessage, addWidgetMessage, addTextMessage, isSending } =
-    useChatSession()
+  const {
+    messages,
+    sendMessage,
+    addCardMessage,
+    addWidgetMessage,
+    addTextMessage,
+    sendDirectMessage,
+    isSending,
+  } = useChatSession()
   const { theme, toggleTheme } = useTheme()
   const { isFullscreen, toggleFullscreen } = useFullscreen()
   const isMobile = useIsMobile()
@@ -32,6 +39,7 @@ function App() {
           onAddCardMessage={addCardMessage}
           onAddWidgetMessage={addWidgetMessage}
           onAddTextMessage={addTextMessage}
+          onSendDirectMessage={sendDirectMessage}
           onOpenAbout={() => setIsAboutOpen(true)}
           theme={theme}
           onToggleTheme={toggleTheme}
@@ -53,6 +61,7 @@ function App() {
         addCardMessage={addCardMessage}
         addWidgetMessage={addWidgetMessage}
         addTextMessage={addTextMessage}
+        sendDirectMessage={sendDirectMessage}
         theme={theme}
         toggleTheme={toggleTheme}
         isFullscreen={isFullscreen}

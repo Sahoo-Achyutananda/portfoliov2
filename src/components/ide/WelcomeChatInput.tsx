@@ -9,6 +9,7 @@ interface WelcomeChatInputProps {
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   onAddTextMessage: (userLabel: string, reply: string) => void
+  onSendDirectMessage: (text: string) => void
   onSubmitted: () => void
 }
 
@@ -19,6 +20,7 @@ export function WelcomeChatInput({
   onAddCardMessage,
   onAddWidgetMessage,
   onAddTextMessage,
+  onSendDirectMessage,
   onSubmitted,
 }: WelcomeChatInputProps) {
   const [value, setValue] = useState('')
@@ -34,7 +36,13 @@ export function WelcomeChatInput({
   const isAutocompleteOpen = isFocused && matches.length > 0
 
   const submit = (text: string) => {
-    dispatchChatInput(text, { onSend, onAddCardMessage, onAddWidgetMessage, onAddTextMessage })
+    dispatchChatInput(text, {
+      onSend,
+      onAddCardMessage,
+      onAddWidgetMessage,
+      onAddTextMessage,
+      onSendDirectMessage,
+    })
     setValue('')
     onSubmitted()
   }

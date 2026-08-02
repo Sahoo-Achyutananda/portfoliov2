@@ -11,6 +11,7 @@ interface MobileChatViewProps {
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   onAddTextMessage: (userLabel: string, reply: string) => void
+  onSendDirectMessage: (text: string) => void
   onOpenAbout: () => void
   theme: 'light' | 'dark'
   onToggleTheme: () => void
@@ -25,6 +26,7 @@ export function MobileChatView({
   onAddCardMessage,
   onAddWidgetMessage,
   onAddTextMessage,
+  onSendDirectMessage,
   onOpenAbout,
   theme,
   onToggleTheme,
@@ -58,6 +60,7 @@ export function MobileChatView({
           onAddCardMessage={onAddCardMessage}
           onAddWidgetMessage={onAddWidgetMessage}
           onAddTextMessage={onAddTextMessage}
+          onSendDirectMessage={onSendDirectMessage}
         />
       </div>
 
@@ -68,6 +71,7 @@ export function MobileChatView({
         onAddCardMessage={onAddCardMessage}
         onAddWidgetMessage={onAddWidgetMessage}
         onAddTextMessage={onAddTextMessage}
+        onSendDirectMessage={onSendDirectMessage}
         onOpenAbout={onOpenAbout}
         theme={theme}
         onToggleTheme={onToggleTheme}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ChatCard, ChatMessage, ChatWidget } from '../types/chat'
-import { sendChatMessage } from '../lib/api'
+import { sendChatMessage, sendDirectMessage } from '../lib/api'
 
 const STORAGE_KEY = 'portfolio-chat-messages'
 
@@ -64,5 +64,38 @@ export function useChatSession() {
     ])
   }, [])
 
-  return { messages, sendMessage, addCardMessage, addWidgetMessage, addTextMessage, isSending }
+  const sendDirectMessageToOwner = useCallback(async (text: string) => {
+    const trimmed = text.trim()
+    if (!trimmed) return
+
+    setMessages((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), role: 'user', content: `/message ${trimmed}` },
+    ])
+    setIsSending(true)
+
+    const ok = await sendDirectMessage(trimmed)
+
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: crypto.randomUUID(),
+        role: 'assistant',
+        content: ok
+          ? "Message sent — I'll get back to you soon!"
+          : "Hmm, that didn't go through. Try emailing me directly instead.",
+      },
+    ])
+    setIsSending(false)
+  }, [])
+
+  return {
+    messages,
+    sendMessage,
+    addCardMessage,
+    addWidgetMessage,
+    addTextMessage,
+    sendDirectMessage: sendDirectMessageToOwner,
+    isSending,
+  }
 }

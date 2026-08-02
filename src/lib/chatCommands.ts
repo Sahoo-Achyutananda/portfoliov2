@@ -81,6 +81,8 @@ const ALL_ACTIONS: (CardQuickAction | WidgetQuickAction)[] = [
   ...WIDGET_QUICK_ACTIONS.map((a): WidgetQuickAction => ({ type: 'widget', ...a })),
 ]
 
+export const MESSAGE_COMMAND_LABEL = '/message'
+
 export const HELP_ACTION: TextQuickAction = {
   type: 'text',
   label: '/help',
@@ -88,6 +90,7 @@ export const HELP_ACTION: TextQuickAction = {
     "Here's everything I can pull up instantly:",
     '',
     ...ALL_ACTIONS.map((a) => `- **${a.label}** — ${a.description}`),
+    `- **${MESSAGE_COMMAND_LABEL} <text>** — send me a direct message`,
     '- **/help** — show this list again',
   ].join('\n'),
 }
@@ -103,6 +106,7 @@ export interface QuickActionSummary {
 export function listQuickActions(): QuickActionSummary[] {
   return [
     ...ALL_ACTIONS.map((a) => ({ label: a.label, description: a.description })),
+    { label: MESSAGE_COMMAND_LABEL, description: 'send me a direct message' },
     { label: HELP_ACTION.label, description: 'show this list again' },
   ]
 }
@@ -115,4 +119,16 @@ export function matchQuickAction(input: string): QuickAction | undefined {
   const normalized = input.trim().toLowerCase()
   if (normalized === HELP_ACTION.label) return HELP_ACTION
   return ALL_ACTIONS.find((action) => action.label.toLowerCase() === normalized)
+}
+
+/** Unlike every other command, /message takes free-text after it, so it can't be
+ * an exact-match lookup like matchQuickAction - returns the trimmed text after
+ * "/message ", '' if someone types bare "/message" with nothing after, or
+ * undefined if this isn't a /message command at all. */
+export function matchMessageCommand(input: string): string | undefined {
+  const trimmed = input.trim()
+  const lower = trimmed.toLowerCase()
+  if (lower === MESSAGE_COMMAND_LABEL) return ''
+  if (!lower.startsWith(`${MESSAGE_COMMAND_LABEL} `)) return undefined
+  return trimmed.slice(MESSAGE_COMMAND_LABEL.length).trim()
 }

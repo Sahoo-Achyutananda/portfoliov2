@@ -30,6 +30,7 @@ interface EditorPaneProps {
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   onAddTextMessage: (userLabel: string, reply: string) => void
+  onSendDirectMessage: (text: string) => void
   onOpenChatPanel: () => void
 }
 
@@ -40,6 +41,7 @@ export function EditorPane({
   onAddCardMessage,
   onAddWidgetMessage,
   onAddTextMessage,
+  onSendDirectMessage,
   onOpenChatPanel,
 }: EditorPaneProps) {
   if (tab.kind === 'welcome') {
@@ -49,6 +51,7 @@ export function EditorPane({
         onAddCardMessage={onAddCardMessage}
         onAddWidgetMessage={onAddWidgetMessage}
         onAddTextMessage={onAddTextMessage}
+        onSendDirectMessage={onSendDirectMessage}
         onOpenChatPanel={onOpenChatPanel}
       />
     )

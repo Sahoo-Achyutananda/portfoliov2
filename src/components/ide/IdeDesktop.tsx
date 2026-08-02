@@ -16,6 +16,7 @@ interface IdeDesktopProps {
   addCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   addWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   addTextMessage: (userLabel: string, reply: string) => void
+  sendDirectMessage: (text: string) => void
   theme: 'light' | 'dark'
   toggleTheme: () => void
   isFullscreen: boolean
@@ -29,6 +30,7 @@ export function IdeDesktop({
   addCardMessage,
   addWidgetMessage,
   addTextMessage,
+  sendDirectMessage,
   theme,
   toggleTheme,
   isFullscreen,
@@ -76,6 +78,7 @@ export function IdeDesktop({
               onAddCardMessage={addCardMessage}
               onAddWidgetMessage={addWidgetMessage}
               onAddTextMessage={addTextMessage}
+              onSendDirectMessage={sendDirectMessage}
               onOpenChatPanel={() => setIsChatPanelOpen(true)}
             />
           </div>
@@ -91,6 +94,7 @@ export function IdeDesktop({
           onAddCardMessage={addCardMessage}
           onAddWidgetMessage={addWidgetMessage}
           onAddTextMessage={addTextMessage}
+          onSendDirectMessage={sendDirectMessage}
         />
       </div>
 

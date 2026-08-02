@@ -18,6 +18,7 @@ interface MobileMenuProps {
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void
   onAddTextMessage: (userLabel: string, reply: string) => void
+  onSendDirectMessage: (text: string) => void
   onOpenAbout: () => void
   theme: 'light' | 'dark'
   onToggleTheme: () => void
@@ -37,6 +38,7 @@ export function MobileMenu({
   onAddCardMessage,
   onAddWidgetMessage,
   onAddTextMessage,
+  onSendDirectMessage,
   onOpenAbout,
   theme,
   onToggleTheme,
@@ -55,7 +57,13 @@ export function MobileMenu({
   if (!open) return null
 
   const pick = (label: string) => {
-    dispatchChatInput(label, { onSend, onAddCardMessage, onAddWidgetMessage, onAddTextMessage })
+    dispatchChatInput(label, {
+      onSend,
+      onAddCardMessage,
+      onAddWidgetMessage,
+      onAddTextMessage,
+      onSendDirectMessage,
+    })
     onClose()
   }
 
@@ -78,10 +86,10 @@ export function MobileMenu({
         <div className="flex flex-1 flex-col gap-0.5 overflow-y-auto p-2">
           {COMMANDS.map((action) => (
             <button key={action.label} type="button" onClick={() => pick(action.label)} className={`${ROW_CLASS} flex-col items-start gap-0.5`}>
-              <span className="text-[14px] font-medium text-neutral-800 dark:text-neutral-200">
+              <span className="text-[16px] font-medium text-neutral-800 dark:text-neutral-200">
                 {action.label}
               </span>
-              <span className="text-[14px] text-neutral-500 dark:text-neutral-400">{action.description}</span>
+              <span className="text-[16px] text-neutral-500 dark:text-neutral-400">{action.description}</span>
             </button>
           ))}
         </div>
@@ -93,7 +101,7 @@ export function MobileMenu({
             ) : (
               <MoonPixelIcon size={14} className="text-neutral-500 dark:text-neutral-400" />
             )}
-            <span className="text-[12px] font-medium text-neutral-800 dark:text-neutral-200">
+            <span className="text-[14px] font-medium text-neutral-800 dark:text-neutral-200">
               {theme === 'dark' ? 'Light mode' : 'Dark mode'}
             </span>
           </button>
@@ -103,7 +111,7 @@ export function MobileMenu({
             ) : (
               <ExpandPixelIcon size={14} className="text-neutral-500 dark:text-neutral-400" />
             )}
-            <span className="text-[12px] font-medium text-neutral-800 dark:text-neutral-200">
+            <span className="text-[14px] font-medium text-neutral-800 dark:text-neutral-200">
               {isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             </span>
           </button>
@@ -116,7 +124,7 @@ export function MobileMenu({
             className={ROW_CLASS}
           >
             <UserPixelIcon size={14} className="text-neutral-500 dark:text-neutral-400" />
-            <span className="text-[12px] font-medium text-neutral-800 dark:text-neutral-200">About Me</span>
+            <span className="text-[14px] font-medium text-neutral-800 dark:text-neutral-200">About Me</span>
           </button>
         </div>
       </div>
