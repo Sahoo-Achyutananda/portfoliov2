@@ -10,6 +10,50 @@ export function getAge(): number {
   return years
 }
 
+export interface EducationEntry {
+  institution: string
+  degree: string
+  period: string
+  honors?: string
+}
+
+export const education: EducationEntry[] = [
+  {
+    institution: 'International Institute of Information Technology, Hyderabad (IIIT-H)',
+    degree: 'M.Tech, Computer Science and Information Security',
+    period: '2025 – present',
+    honors: 'CGPA 8.76/10 (Combining 1st and 2nd semester)',
+  },
+  {
+    institution: 'Saveetha School of Engineering, Chennai',
+    degree: 'B.E., Computer Science and Engineering',
+    period: '2020 – 2024',
+    honors: 'CGPA 9.44/10, 1st rank (2nd–4th yr), Best Outgoing Student 2024',
+  },
+  {
+    institution: 'Rabindra Vidya Niketan, Keonjhar, Odisha',
+    degree: '11th and 12th, CBSE (Science - PCMB)',
+    period: 'Apr 2017 – Jul 2019',
+    honors: 'Grade: 85.6%',
+  },
+  {
+    institution: 'Atmiya Vidyapeeth, Gandhidham, Gujarat',
+    degree: '7th to 10th, CBSE',
+    period: 'May 2013 – Mar 2017',
+    honors: 'Grade: 10 CGPA',
+  },
+  {
+    institution: 'Mangadu Public School, Kovur, Tamil Nadu',
+    degree: '5th and 6th, CBSE',
+    period: 'Mar 2011 – Mar 2013',
+  },
+  {
+    institution: "St John's Matriculation Higher Secondary School, Chennai, Tamil Nadu",
+    degree: '1st to 4th, State Board (Tamil Nadu)',
+    period: 'Mar 2007 – Mar 2011',
+  },
+]
+
 export const profile = {
   name: 'Achyutananda Sahoo',
   email: 'sahoo.official.work@gmail.com',

@@ -1,5 +1,6 @@
 import { projects } from '../data/projects'
 import { experience } from '../data/experience'
+import { education } from '../data/profile'
 import { awards } from '../data/awards'
 import { certificates } from '../data/certificates'
 import { paintings } from '../data/paintings'
@@ -29,6 +30,14 @@ export function experienceToCards(): ChatCard[] {
       description: entry.highlights.join(' · '),
     })),
   )
+}
+
+export function educationToCards(): ChatCard[] {
+  return education.map((e) => ({
+    title: e.degree,
+    subtitle: `${e.institution} · ${e.period}`,
+    description: e.honors,
+  }))
 }
 
 export function awardsToCards(): ChatCard[] {

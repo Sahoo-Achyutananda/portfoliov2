@@ -1,6 +1,7 @@
 import {
   awardsToCards,
   certificatesToCards,
+  educationToCards,
   experienceToCards,
   paintingsToCards,
   projectsToCards,
@@ -44,6 +45,12 @@ export const CARD_QUICK_ACTIONS: Omit<CardQuickAction, 'type'>[] = [
     description: 'work experience & internships',
     reply: "Here's my work experience:",
     getCards: experienceToCards,
+  },
+  {
+    label: '/education',
+    description: 'my education background',
+    reply: "Here's my education:",
+    getCards: educationToCards,
   },
   {
     label: '/awards',
@@ -100,14 +107,16 @@ export interface QuickActionSummary {
   description: string
 }
 
-/** The "show me content" commands only - excludes /help and /message, which
- * aren't a fit for a WhatsApp-style row of quick-reply buttons. Used for the
- * chat's default welcome message and for nudging the visitor back to real
- * content after an off-topic/generic reply. */
-export const CONTENT_QUICK_ACTIONS: QuickActionSummary[] = ALL_ACTIONS.map((a) => ({
-  label: a.label,
-  description: a.description,
-}))
+/** A small, deliberately hand-picked set (not derived from the full command
+ * list) shown as WhatsApp-style quick-reply buttons on the chat's welcome
+ * message and attached to off-topic/generic replies. Kept short on purpose -
+ * this is a nudge toward the highlights, not a full menu (that's what typing
+ * "/" or /help is for). */
+export const DEFAULT_QUICK_ACTIONS: QuickActionSummary[] = [
+  { label: '/experience', description: 'work experience & internships' },
+  { label: '/projects', description: 'software projects' },
+  { label: HELP_ACTION.label, description: 'show all commands' },
+]
 
 /** Full command list for UI surfaces that need to list/filter them (e.g. the
  * VS Code-style command-palette autocomplete), without exposing each action's
