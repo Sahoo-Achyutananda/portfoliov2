@@ -31,11 +31,11 @@ export function useChatSession() {
     ])
     setIsSending(true)
 
-    const { reply, cards } = await sendChatMessage(trimmed)
+    const { reply, cards, showQuickActions } = await sendChatMessage(trimmed)
 
     setMessages((prev) => [
       ...prev,
-      { id: crypto.randomUUID(), role: 'assistant', content: reply, cards },
+      { id: crypto.randomUUID(), role: 'assistant', content: reply, cards, showQuickActions },
     ])
     setIsSending(false)
   }, [])

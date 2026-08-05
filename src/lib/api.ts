@@ -7,6 +7,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000
 export interface ChatReply {
   reply: string
   cards?: ChatCard[]
+  showQuickActions?: boolean
 }
 
 export async function sendChatMessage(message: string): Promise<ChatReply> {
@@ -17,10 +18,14 @@ export async function sendChatMessage(message: string): Promise<ChatReply> {
       body: JSON.stringify({ message }),
     })
     if (!res.ok) throw new Error(`Request failed: ${res.status}`)
-    const data = (await res.json()) as { reply: string; cards?: ChatCard[] | null }
-    return { reply: data.reply, cards: data.cards ?? undefined }
+    const data = (await res.json()) as {
+      reply: string
+      cards?: ChatCard[] | null
+      showQuickActions?: boolean
+    }
+    return { reply: data.reply, cards: data.cards ?? undefined, showQuickActions: data.showQuickActions }
   } catch {
-    return { reply: `(backend unreachable) placeholder response to: "${message}"` }
+    return { reply: `(backend unreachable) placeholder response to: "${message}"`, showQuickActions: true }
   }
 }
 

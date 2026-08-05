@@ -8,6 +8,7 @@ import { GitHubStatsCard } from './GitHubStatsCard'
 import { useTypewriter } from '../hooks/useTypewriter'
 import { dispatchChatInput } from '../lib/dispatchChatInput'
 import { listQuickActions } from '../lib/chatCommands'
+import { QuickActionButtons } from './QuickActionButtons'
 import type { ChatCard, ChatMessage, ChatWidget } from '../types/chat'
 
 const ALL_COMMANDS = listQuickActions()
@@ -97,11 +98,19 @@ export function ChatConversation({
     <div className="flex h-full flex-col">
       <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
         {messages.length === 0 && (
-          <p className="mt-6 px-4 text-center text-sm text-neutral-400 dark:text-neutral-500">
-            Ask a question, or type{' '}
-            <span className="font-medium text-neutral-500 dark:text-neutral-400">/</span> to see
-            available commands.
-          </p>
+          <div className="flex flex-col items-start">
+            <div className="max-w-[80%] border-2 border-black bg-neutral-100 px-3 py-2 text-sm text-neutral-800 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
+              Hey, I'm Achyutananda's portfolio assistant. Ask me anything, or tap one of these
+              to get started:
+            </div>
+            <QuickActionButtons
+              onSend={onSend}
+              onAddCardMessage={onAddCardMessage}
+              onAddWidgetMessage={onAddWidgetMessage}
+              onAddTextMessage={onAddTextMessage}
+              onSendDirectMessage={onSendDirectMessage}
+            />
+          </div>
         )}
         {messages.map((m) => (
           <div key={m.id} className="flex flex-col">
@@ -132,6 +141,15 @@ export function ChatConversation({
               <div className="mt-2">
                 <GitHubStatsCard />
               </div>
+            )}
+            {m.role === 'assistant' && m.showQuickActions && (
+              <QuickActionButtons
+                onSend={onSend}
+                onAddCardMessage={onAddCardMessage}
+                onAddWidgetMessage={onAddWidgetMessage}
+                onAddTextMessage={onAddTextMessage}
+                onSendDirectMessage={onSendDirectMessage}
+              />
             )}
           </div>
         ))}

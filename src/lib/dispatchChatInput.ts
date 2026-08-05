@@ -1,7 +1,7 @@
 import { matchMessageCommand, matchQuickAction, MESSAGE_COMMAND_LABEL } from './chatCommands'
 import type { ChatCard, ChatWidget } from '../types/chat'
 
-interface DispatchChatInputHandlers {
+export interface DispatchChatInputHandlers {
   onSend: (text: string) => void
   onAddCardMessage: (userLabel: string, reply: string, cards: ChatCard[]) => void
   onAddWidgetMessage: (userLabel: string, reply: string, widget: ChatWidget) => void

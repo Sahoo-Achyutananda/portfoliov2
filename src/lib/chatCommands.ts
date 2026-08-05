@@ -100,6 +100,15 @@ export interface QuickActionSummary {
   description: string
 }
 
+/** The "show me content" commands only - excludes /help and /message, which
+ * aren't a fit for a WhatsApp-style row of quick-reply buttons. Used for the
+ * chat's default welcome message and for nudging the visitor back to real
+ * content after an off-topic/generic reply. */
+export const CONTENT_QUICK_ACTIONS: QuickActionSummary[] = ALL_ACTIONS.map((a) => ({
+  label: a.label,
+  description: a.description,
+}))
+
 /** Full command list for UI surfaces that need to list/filter them (e.g. the
  * VS Code-style command-palette autocomplete), without exposing each action's
  * card/widget payload. */

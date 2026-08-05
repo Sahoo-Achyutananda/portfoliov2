@@ -15,4 +15,5 @@ export interface ChatMessage {
   content: string
   cards?: ChatCard[]
   widget?: ChatWidget
+  showQuickActions?: boolean
 }
