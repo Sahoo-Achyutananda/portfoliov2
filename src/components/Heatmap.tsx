@@ -44,13 +44,20 @@ export function Heatmap({ data, weeks = 24 }: HeatmapProps) {
     <div className="flex w-full justify-between gap-[3px] overflow-hidden">
       {columns.map((column, i) => (
         <div key={i} className="flex flex-1 flex-col gap-[3px]">
-          {column.map((day, j) => (
-            <div
-              key={j}
-              title={`${day.date.toDateString()}: ${day.count} submission${day.count === 1 ? '' : 's'}`}
-              className={`aspect-square w-full border border-black/10 dark:border-white/10 ${levelClass(day.count)}`}
-            />
-          ))}
+          {column.map((day, j) => {
+            const isToday = day.date.getTime() === today.getTime()
+            return (
+              <div
+                key={j}
+                title={`${day.date.toDateString()}: ${day.count} submission${day.count === 1 ? '' : 's'}${isToday ? ' (today)' : ''}`}
+                className={`aspect-square w-full border ${
+                  isToday
+                    ? 'border-2 border-[var(--window-accent)]'
+                    : 'border-black/10 dark:border-white/10'
+                } ${levelClass(day.count)}`}
+              />
+            )
+          })}
         </div>
       ))}
     </div>
