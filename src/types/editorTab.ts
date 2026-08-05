@@ -1,4 +1,4 @@
-export type GalleryCategory = 'awards' | 'certificates' | 'paintings'
+export type GalleryCategory = 'certificates' | 'paintings'
 
 export type EditorTab =
   | { id: 'welcome'; kind: 'welcome' }

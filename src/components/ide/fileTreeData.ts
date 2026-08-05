@@ -2,7 +2,6 @@ import type { ComponentType } from 'react'
 import { CodePixelIcon, FilePixelIcon, ImagePixelIcon } from '../icons/pixelIcons'
 import { projects } from '../../data/projects'
 import { experience } from '../../data/experience'
-import { awards } from '../../data/awards'
 import { certificates } from '../../data/certificates'
 import { paintings } from '../../data/paintings'
 import type { EditorTab, GalleryCategory } from '../../types/editorTab'
@@ -68,7 +67,6 @@ export const FILE_TREE: TreeNode[] = [
       }),
     ),
   },
-  galleryFolder('Awards', 'awards', awards),
   galleryFolder('Certificates', 'certificates', certificates),
   galleryFolder('Paintings', 'paintings', paintings),
   {
@@ -80,7 +78,6 @@ export const FILE_TREE: TreeNode[] = [
 ]
 
 const GALLERY_TITLES: Record<GalleryCategory, string> = {
-  awards: 'Awards',
   certificates: 'Certificates',
   paintings: 'Paintings',
 }

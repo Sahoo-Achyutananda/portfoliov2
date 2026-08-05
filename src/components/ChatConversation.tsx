@@ -27,7 +27,7 @@ const EXAMPLE_PROMPTS = [
   'What projects have you built?',
   "What's your tech stack?",
   'Tell me about your work experience.',
-  'What awards have you won?',
+  'Where did you study?',
   'Show me your GitHub stats.',
 ]
 

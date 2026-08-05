@@ -5,20 +5,17 @@ import { GalleryTab } from './GalleryTab'
 import { ResumeTab } from './ResumeTab'
 import { projects } from '../../data/projects'
 import { experience } from '../../data/experience'
-import { awards } from '../../data/awards'
 import { certificates } from '../../data/certificates'
 import { paintings } from '../../data/paintings'
 import type { EditorTab, GalleryCategory } from '../../types/editorTab'
 import type { ChatCard, ChatWidget } from '../../types/chat'
 
 const GALLERY_ITEMS: Record<GalleryCategory, { title: string; description?: string; src?: string }[]> = {
-  awards,
   certificates,
   paintings,
 }
 
 const GALLERY_TITLES: Record<GalleryCategory, string> = {
-  awards: 'Awards',
   certificates: 'Certificates',
   paintings: 'Paintings',
 }

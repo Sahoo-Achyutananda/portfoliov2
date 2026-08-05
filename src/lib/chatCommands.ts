@@ -1,5 +1,4 @@
 import {
-  awardsToCards,
   certificatesToCards,
   educationToCards,
   experienceToCards,
@@ -51,12 +50,6 @@ export const CARD_QUICK_ACTIONS: Omit<CardQuickAction, 'type'>[] = [
     description: 'my education background',
     reply: "Here's my education:",
     getCards: educationToCards,
-  },
-  {
-    label: '/awards',
-    description: 'awards and achievements',
-    reply: 'Here are some of my awards and achievements:',
-    getCards: awardsToCards,
   },
   {
     label: '/certificates',
